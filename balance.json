@@ -1,0 +1,154 @@
+{
+  "version": "0.3-m0",
+  "updated": "2026-11-30",
+  "notes": "First-pass M0 tunables [PROPOSAL]. Designer may retune values; do not hard-code these in scripts. Grid counts are data-driven. Energy is reserved for later eras and is not in the M0 HUD.",
+  "grid": {
+    "columns": 5,
+    "floors": 6,
+    "roof_rows": 2,
+    "roof_slots_per_row": 5,
+    "roof_row_names": [
+      "edge",
+      "front"
+    ],
+    "comment": "edge = lower roof row (against floor 6); front = upper roof row (faces the sky). In M0 both are equivalent placeable slots. 10 slots total; a good early roof is ~3-4 Planters and 1-2 Rain Barrels, not a full roof."
+  },
+  "start": {
+    "food": 100,
+    "water": 25,
+    "starting_buildings": [
+      {
+        "type": "planter",
+        "row": "edge",
+        "column": 2
+      }
+    ]
+  },
+  "integrity": {
+    "max": 3,
+    "damage_on_roof_breach": 1
+  },
+  "generators": {
+    "planter": {
+      "name": "Planter",
+      "resource": "food",
+      "cost_food": 50,
+      "yield_amount": 25,
+      "interval_s": 16,
+      "first_yield_s": 5
+    },
+    "rain_barrel": {
+      "name": "Rain Barrel",
+      "resource": "water",
+      "cost_food": 50,
+      "yield_amount": 25,
+      "interval_s": 20,
+      "first_yield_s": 8
+    }
+  },
+  "upgrade": {
+    "cost_water": 50,
+    "max_stars": 1,
+    "comment": "Tap a placed survivor. Water only. Lasts for the rest of the run."
+  },
+  "survivors": {
+    "slingshot": {
+      "name": "Slingshot",
+      "cost_food": 50,
+      "hp": 200,
+      "damage": 20,
+      "cooldown_s": 1.5,
+      "range": "column_down",
+      "special": null,
+      "upgrade": {
+        "damage": 30
+      }
+    },
+    "boards": {
+      "name": "Boards",
+      "cost_food": 50,
+      "hp": 1500,
+      "damage": 0,
+      "cooldown_s": 0,
+      "range": null,
+      "special": "blocks_climbers",
+      "upgrade": {
+        "hp": 2500
+      }
+    },
+    "dropper": {
+      "name": "Dropper",
+      "cost_food": 100,
+      "hp": 200,
+      "damage": 80,
+      "cooldown_s": 4.0,
+      "range": "column_down",
+      "special": "pierce_2",
+      "upgrade": {
+        "damage": 120
+      }
+    },
+    "mop": {
+      "name": "Mop",
+      "cost_food": 75,
+      "hp": 200,
+      "damage": 10,
+      "cooldown_s": 2.0,
+      "range": "column_down",
+      "special": "slow",
+      "slow_percent": 50,
+      "slow_duration_s": 3,
+      "upgrade": {
+        "slow_duration_s": 5
+      }
+    }
+  },
+  "enemies": {
+    "zombie": {
+      "name": "Zombie",
+      "hp": 200,
+      "climb_floors_per_s": 0.2,
+      "attack_hp_per_s": 20,
+      "role": "filler"
+    },
+    "spider": {
+      "name": "Spider",
+      "hp": 80,
+      "climb_floors_per_s": 0.4,
+      "attack_hp_per_s": 15,
+      "role": "pressure"
+    },
+    "beetle": {
+      "name": "Beetle",
+      "hp": 600,
+      "climb_floors_per_s": 0.12,
+      "attack_hp_per_s": 20,
+      "role": "tank"
+    }
+  },
+  "waves": {
+    "mode": "endless",
+    "wave_1_enemies": 4,
+    "wave_1_type": "zombie",
+    "spawn_gap_s": 2.0,
+    "enemies_added_per_wave": 2,
+    "rest_after_wave_s": 8,
+    "rest_reduction_per_wave_s": 0.5,
+    "rest_min_s": 3,
+    "spiders_from_wave": 3,
+    "beetles_from_wave": 5,
+    "hp_scale_from_wave": 6,
+    "hp_scale_per_wave": 1.1,
+    "first_wave_delay_s": 15,
+    "spider_share": 0.35,
+    "beetles_per_wave_at_start": 1,
+    "beetles_extra_every_n_waves": 4,
+    "comment_dev": "[DEV PROPOSAL 2026-11-30] first_wave_delay_s, spider_share, beetles_per_wave_at_start, beetles_extra_every_n_waves were added by Game Dev so wave mix is data-driven; Designer may retune. A wave = wave_1_enemies + (wave-1)*enemies_added_per_wave; beetles = at_start + floor((wave-beetles_from_wave)/extra_every_n) once wave>=beetles_from_wave; spiders = round(spider_share*rest) once wave>=spiders_from_wave; rest are wave_1_type. Next wave's rest timer starts when the current wave is fully spawned and cleared."
+  },
+  "retry_stub": {
+    "uses_per_run": 1,
+    "integrity_restored": 1,
+    "clears_enemies": true,
+    "comment": "[DEV PROPOSAL] Stub for the later rewarded retry: continue the run once. No ad SDK in M0."
+  }
+}
