@@ -1,0 +1,200 @@
+{
+ "pile": {
+  "_note": "FIRST-PASS numbers, to be playtested. Units: px at 720x1280 viewport; 1 layer = 36 px; 1 body = 1 layer*bucket of mass = hp_per_body HP.",
+  "bucket_px": 24,
+  "buckets": 30,
+  "layer_px": 36,
+  "hp_per_body": 200,
+  "sim_hz": 20,
+  "slope_max": 1.5,
+  "flow_max_per_tick": 0.6,
+  "edge_is_wall": true,
+  "fall_damage_per_layer": 15,
+  "stun_s": 1.5,
+  "loose_time_s": 1.5,
+  "shove_fraction_per_topple": 0.3,
+  "shove_layers": 3,
+  "splash_falloff_edge": 0.4,
+  "runner_speed_px_s": 70,
+  "climb_speed_px_s": 45,
+  "attract_radius_px": 120,
+  "herd_strength": 0.6,
+  "smell_window_prob": 0.4,
+  "window_sill_layers": [
+   2,
+   6,
+   10,
+   14,
+   18,
+   22
+  ],
+  "roof_layers": 26,
+  "contact_dps_per_attacker": 20,
+  "max_attackers_per_window": 3,
+  "boards_hp": 400,
+  "boards_regen_per_s": 5,
+  "fighter_hp": 300,
+  "crest_seconds": 2.0,
+  "integrity_pips": 3,
+  "last_resort": {
+   "radius_px": 240,
+   "damage": 400,
+   "topple": 1.0
+  },
+  "infest": {
+   "per_attacker_per_s": 4,
+   "fighter_dps_at_100": 15,
+   "spread_after_s": 10,
+   "reboard_cost_food": 50
+  },
+  "caps": {
+   "runners": {
+    "low": 60,
+    "mid": 100,
+    "high": 150
+   },
+   "specials": 12,
+   "flyers": 16,
+   "projectiles": 48,
+   "fighters": 12,
+   "pile_body_cap": 1200,
+   "drawn_sprites": {
+    "low": 90,
+    "mid": 120,
+    "high": 200
+   }
+  },
+  "waves": {
+   "bodies_base": 8,
+   "bodies_per_wave": 5,
+   "bodies_quadratic": 0.15,
+   "hp_scale_from_wave": 10,
+   "hp_scale_per_wave": 1.03,
+   "first_wave_delay_s": 15,
+   "rest_s": 8,
+   "streams": [
+    1,
+    3
+   ],
+   "stream_sigma_px": [
+    60,
+    120
+   ],
+   "uniform_share": 0.1,
+   "spawn_gap_s": 0.4
+  }
+ },
+ "weapons": {
+  "machine_gun": {
+   "name": "Machine Gun",
+   "role": "Precision: runners, specials, thin piles, flyers",
+   "kind": "hitscan",
+   "cost_food": 75,
+   "unlock": "start",
+   "damage": 14,
+   "rate_per_s": 14,
+   "clip": 56,
+   "reload_s": 2.0,
+   "range_px": 760,
+   "spread_deg_auto": 3.0,
+   "spread_deg_manual": 0.8,
+   "splash_damage": 0,
+   "splash_radius_px": 0,
+   "splash_depth": 0,
+   "topple": 0.0,
+   "burn_dps_per_layer": 0,
+   "burn_s": 0,
+   "fire_cooldown_s": null,
+   "upgrades": [
+    {
+     "star": 2,
+     "cost_water": 50,
+     "change": "damage 21"
+    },
+    {
+     "star": 3,
+     "cost_water": 100,
+     "change": "Spray: also hits both neighbouring buckets for 50%"
+    }
+   ],
+   "eff_hp_per_s_thick_pile": 131,
+   "eff_bodies_per_s": 0.65,
+   "food_per_body_per_s": 115
+  },
+  "grenade": {
+   "name": "Grenade",
+   "role": "Generalist splash; rolls downhill, so aim at the peak",
+   "kind": "lob_roll",
+   "cost_food": 125,
+   "unlock": "start",
+   "damage": 0,
+   "rate_per_s": null,
+   "clip": 1,
+   "reload_s": 3.0,
+   "range_px": 520,
+   "spread_deg_auto": 0,
+   "spread_deg_manual": 0,
+   "lob_scatter_px_auto": 24,
+   "lob_scatter_px_manual": 0,
+   "fuse_s": 1.2,
+   "roll_buckets_max": 4,
+   "splash_damage": 70,
+   "splash_radius_px": 60,
+   "splash_depth": 3,
+   "topple": 0.4,
+   "burn_dps_per_layer": 0,
+   "burn_s": 0,
+   "upgrades": [
+    {
+     "star": 2,
+     "cost_water": 50,
+     "change": "Sticky: no roll, fuse 0.8 s, splash 90"
+    },
+    {
+     "star": 3,
+     "cost_water": 100,
+     "change": "radius 84, reload 2.2 s"
+    }
+   ],
+   "eff_hp_per_s_thick_pile": 245,
+   "eff_bodies_per_s": 1.23,
+   "food_per_body_per_s": 102
+  },
+  "molotov": {
+   "name": "Molotov",
+   "role": "Burn: thick piles, undercuts them, stops herding",
+   "kind": "lob",
+   "cost_food": 125,
+   "unlock": "wave 5",
+   "damage": 20,
+   "rate_per_s": null,
+   "clip": 1,
+   "reload_s": 6.0,
+   "range_px": 520,
+   "lob_scatter_px_auto": 24,
+   "lob_scatter_px_manual": 0,
+   "splash_damage": 0,
+   "splash_radius_px": 60,
+   "splash_depth": 3,
+   "topple": 0.1,
+   "burn_dps_per_layer": 25,
+   "burn_s": 6.0,
+   "burn_spread_per_s": 0.15,
+   "upgrades": [
+    {
+     "star": 2,
+     "cost_water": 50,
+     "change": "burn 9 s"
+    },
+    {
+     "star": 3,
+     "cost_water": 100,
+     "change": "Napalm: burn 40/layer/s, spread 0.35/s"
+    }
+   ],
+   "eff_hp_per_s_thick_pile": 378,
+   "eff_bodies_per_s": 1.89,
+   "food_per_body_per_s": 66
+  }
+ }
+}

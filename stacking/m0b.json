@@ -1,0 +1,65 @@
+{
+  "_note": "M0b (stacking feel test) prototype settings that are not in stacking.json: economy, aim, perf, layout, debug. stacking.json (copied from docs/design/data) stays the source for pile, swarm, contact, weapons and caps. The web build reads both files next to index.html first, so either can be edited without re-exporting.",
+  "version": "m0b-0.1",
+  "economy": {
+    "start_food": 300,
+    "food_per_s": 6,
+    "card_cooldown_s": 7.5
+  },
+  "fighters": {
+    "floor_min": 3,
+    "floor_max": 6,
+    "weapons": ["machine_gun", "grenade", "molotov"],
+    "ignore_unlocks": true,
+    "muzzle_layers_above_sill": 1.2
+  },
+  "aim": {
+    "retarget_s": 0.4,
+    "focus_s": 3.0,
+    "focus_cooldown_s": 1.0,
+    "reticle_offset_px": 80,
+    "manual_enabled": true,
+    "manual_return_s": 2.0,
+    "hold_to_aim_s": 0.22,
+    "drag_to_aim_px": 18,
+    "min_cluster_layers": 3,
+    "lob_min_range_px": 48,
+    "lob_speed_px_s": 650,
+    "lob_arc_px": 110,
+    "grenade_roll_step_s": 0.15,
+    "runner_hit_radius_px": 14,
+    "profiles": {"machine_gun": "peak", "grenade": "cluster", "molotov": "cluster"},
+    "peak_window_bonus": 3.0
+  },
+  "rules": {
+    "trickle_layers": 1.0,
+    "last_resort_depth": 26,
+    "broken_window_costs_pip": true,
+    "god_mode": false
+  },
+  "perf": {
+    "tier": "low",
+    "adaptive": true,
+    "adaptive_frame_ms": 22,
+    "adaptive_hold_s": 2.0,
+    "adaptive_max_drops": 2,
+    "explosion_emitters": 4,
+    "particles_per_emitter": 24,
+    "flames_max": 30,
+    "damage_numbers_max": 8,
+    "tracers_max": 24,
+    "exposed_jitter_s": 0.25,
+    "projectile_hz": 60,
+    "measure_skip_s": 3.0
+  },
+  "layout": {
+    "hud_h": 84,
+    "tray_h": 150,
+    "street_h": 96
+  },
+  "debug": {
+    "overlay": false,
+    "stress_bodies": 300,
+    "stress_start_wave": 15
+  }
+}
