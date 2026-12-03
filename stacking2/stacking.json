@@ -1,0 +1,469 @@
+{
+ "pile": {
+  "_note": "M0b2 unit lattice. Units: px at the 720-wide viewport; 1 unit = 1 grunt = hp_per_body HP; slope_max in rows per column. Built by game/tools/make_m0b2_data.py from docs/design/data/stacking.json.",
+  "hp_per_body": 200,
+  "sim_hz": 20,
+  "slope_max": 4.0,
+  "flow_max_per_tick": 1,
+  "edge_is_wall": true,
+  "fall_damage_per_layer": 15,
+  "stun_s": 1.5,
+  "loose_time_s": 1.5,
+  "shove_fraction_per_topple": 0.3,
+  "shove_layers": 3,
+  "splash_falloff_edge": 0.4,
+  "runner_speed_px_s": 70,
+  "climb_speed_px_s": 60,
+  "attract_radius_px": 140,
+  "herd_strength": 0.6,
+  "smell_window_prob": 0.4,
+  "contact_dps_per_attacker": 20,
+  "max_attackers_per_window": 3,
+  "boards_hp": 400,
+  "boards_regen_per_s": 5,
+  "fighter_hp": 300,
+  "crest_seconds": 2.0,
+  "integrity_pips": 5,
+  "last_resort": {
+   "radius_px": 240,
+   "damage": 400,
+   "topple": 1.0
+  },
+  "infest": {
+   "per_attacker_per_s": 4,
+   "fighter_dps_at_100": 15,
+   "spread_after_s": 10,
+   "reboard_cost_food": 50
+  },
+  "caps": {
+   "runners": {
+    "low": 60,
+    "mid": 100,
+    "high": 150
+   },
+   "specials": 12,
+   "flyers": 16,
+   "projectiles": 64,
+   "fighters": 16,
+   "pile_body_cap": 3000,
+   "drawn_sprites": {
+    "low": 560,
+    "mid": 900,
+    "high": 1400
+   },
+   "movers": 220
+  },
+  "waves": {
+   "bodies_base": 20,
+   "bodies_per_wave": 14,
+   "bodies_quadratic": 0.6,
+   "hp_scale_from_wave": 6,
+   "hp_scale_per_wave": 1.06,
+   "first_wave_delay_s": 12,
+   "rest_s": 8,
+   "streams": [
+    2,
+    4
+   ],
+   "stream_sigma_px": [
+    50,
+    110
+   ],
+   "uniform_share": 0.15,
+   "spawn_gap_s": 0.12
+  },
+  "cell_w_px": 22.5,
+  "cell_h_px": 22.0,
+  "trickle_rows": 4.0,
+  "fall_gravity_px_s2": 1800.0,
+  "building": {
+   "columns": 8,
+   "floors": 20,
+   "rows_per_floor": 5,
+   "sill_row": 1,
+   "window_rows": 3.4
+  }
+ },
+ "weapons": {
+  "machine_gun": {
+   "name": "Machine Gun",
+   "role": "Precision: runners, specials, thin piles, flyers",
+   "kind": "hitscan",
+   "cost_food": 75,
+   "unlock": "start",
+   "damage": 14,
+   "rate_per_s": 14,
+   "clip": 56,
+   "reload_s": 2.0,
+   "range_px": 720,
+   "spread_deg_auto": 3.0,
+   "spread_deg_manual": 0.8,
+   "splash_damage": 0,
+   "splash_radius_px": 0,
+   "splash_depth": 0,
+   "topple": 0.0,
+   "burn_dps_per_layer": 0,
+   "burn_s": 0,
+   "fire_cooldown_s": null,
+   "upgrades": [
+    {
+     "star": 2,
+     "cost_water": 50,
+     "change": "damage 21"
+    },
+    {
+     "star": 3,
+     "cost_water": 100,
+     "change": "Spray: also hits both neighbouring buckets for 50%"
+    }
+   ],
+   "eff_hp_per_s_thick_pile": 131,
+   "eff_bodies_per_s": 0.65,
+   "food_per_body_per_s": 115
+  },
+  "grenade": {
+   "name": "Grenade",
+   "role": "Generalist splash; rolls downhill, so aim at the peak",
+   "kind": "lob_roll",
+   "cost_food": 125,
+   "unlock": "start",
+   "damage": 0,
+   "rate_per_s": null,
+   "clip": 1,
+   "reload_s": 3.0,
+   "range_px": 380,
+   "spread_deg_auto": 0,
+   "spread_deg_manual": 0,
+   "lob_scatter_px_auto": 24,
+   "lob_scatter_px_manual": 0,
+   "fuse_s": 1.2,
+   "roll_buckets_max": 4,
+   "splash_damage": 240,
+   "splash_radius_px": 66,
+   "splash_depth": 2,
+   "topple": 0.4,
+   "burn_dps_per_layer": 0,
+   "burn_s": 0,
+   "upgrades": [
+    {
+     "star": 2,
+     "cost_water": 50,
+     "change": "Sticky: no roll, fuse 0.8 s, splash 90"
+    },
+    {
+     "star": 3,
+     "cost_water": 100,
+     "change": "radius 84, reload 2.2 s"
+    }
+   ],
+   "eff_hp_per_s_thick_pile": 245,
+   "eff_bodies_per_s": 1.23,
+   "food_per_body_per_s": 102
+  },
+  "molotov": {
+   "name": "Molotov",
+   "role": "Burn: thick piles, undercuts them, stops herding",
+   "kind": "lob",
+   "cost_food": 125,
+   "unlock": "wave 5",
+   "damage": 20,
+   "rate_per_s": null,
+   "clip": 1,
+   "reload_s": 6.0,
+   "range_px": 380,
+   "lob_scatter_px_auto": 24,
+   "lob_scatter_px_manual": 0,
+   "splash_damage": 0,
+   "splash_radius_px": 66,
+   "splash_depth": 3,
+   "topple": 0.1,
+   "burn_dps_per_layer": 35,
+   "burn_s": 6.0,
+   "burn_spread_per_s": 0.25,
+   "upgrades": [
+    {
+     "star": 2,
+     "cost_water": 50,
+     "change": "burn 9 s"
+    },
+    {
+     "star": 3,
+     "cost_water": 100,
+     "change": "Napalm: burn 40/layer/s, spread 0.35/s"
+    }
+   ],
+   "eff_hp_per_s_thick_pile": 378,
+   "eff_bodies_per_s": 1.89,
+   "food_per_body_per_s": 66
+  }
+ },
+ "_m0b2_changes": [
+  {
+   "key": "pile.cell_w_px",
+   "old": null,
+   "new": 22.5,
+   "why": "unit lattice: 4 cells per building column, 32 across"
+  },
+  {
+   "key": "pile.cell_h_px",
+   "old": null,
+   "new": 22.0,
+   "why": "unit lattice row height; 5 rows per floor"
+  },
+  {
+   "key": "pile.slope_max",
+   "old": 1.5,
+   "new": 4.0,
+   "why": "rows of step allowed between neighbouring columns (steep WWZ-style towers); was 1.5 layers per 24 px bucket"
+  },
+  {
+   "key": "pile.flow_max_per_tick",
+   "old": 0.6,
+   "new": 1,
+   "why": "units per column pair per tick"
+  },
+  {
+   "key": "pile.trickle_rows",
+   "old": null,
+   "new": 4.0,
+   "why": "slides with excess under this take no fall damage (normal growth)"
+  },
+  {
+   "key": "pile.fall_gravity_px_s2",
+   "old": null,
+   "new": 1800.0,
+   "why": "drop animation speed"
+  },
+  {
+   "key": "pile.climb_speed_px_s",
+   "old": 45,
+   "new": 60,
+   "why": "taller piles; was 45"
+  },
+  {
+   "key": "pile.attract_radius_px",
+   "old": 120,
+   "new": 140,
+   "why": "wider building; was 120"
+  },
+  {
+   "key": "pile.integrity_pips",
+   "old": 3,
+   "new": 5,
+   "why": "taller building, more windows to lose; was 3"
+  },
+  {
+   "key": "pile.caps.fighters",
+   "old": 12,
+   "new": 16,
+   "why": "8x20 = 160 windows; was 12"
+  },
+  {
+   "key": "pile.caps.projectiles",
+   "old": 48,
+   "new": 64,
+   "why": "more fighters; was 48"
+  },
+  {
+   "key": "pile.caps.pile_body_cap",
+   "old": 1200,
+   "new": 3000,
+   "why": "taller piles; was 1200"
+  },
+  {
+   "key": "pile.caps.movers",
+   "old": null,
+   "new": 220,
+   "why": "units animating a drop/slide at once"
+  },
+  {
+   "key": "pile.caps.drawn_sprites",
+   "old": {
+    "low": 90,
+    "mid": 120,
+    "high": 200
+   },
+   "new": {
+    "low": 560,
+    "mid": 900,
+    "high": 1400
+   },
+   "why": "owner asked for 300-500 visible units; was 90/120/200"
+  },
+  {
+   "key": "pile.waves.bodies_base",
+   "old": 8,
+   "new": 20,
+   "why": "more enemies for a wider, taller building; was 8"
+  },
+  {
+   "key": "pile.waves.bodies_per_wave",
+   "old": 5,
+   "new": 14,
+   "why": "was 5"
+  },
+  {
+   "key": "pile.waves.bodies_quadratic",
+   "old": 0.15,
+   "new": 0.6,
+   "why": "was 0.15"
+  },
+  {
+   "key": "pile.waves.first_wave_delay_s",
+   "old": 15,
+   "new": 12,
+   "why": "was 15"
+  },
+  {
+   "key": "pile.waves.streams",
+   "old": [
+    1,
+    3
+   ],
+   "new": [
+    2,
+    4
+   ],
+   "why": "wider street; was [1, 3]"
+  },
+  {
+   "key": "pile.waves.stream_sigma_px",
+   "old": [
+    60,
+    120
+   ],
+   "new": [
+    50,
+    110
+   ],
+   "why": "was [60, 120]"
+  },
+  {
+   "key": "pile.waves.uniform_share",
+   "old": 0.1,
+   "new": 0.15,
+   "why": "was 0.1"
+  },
+  {
+   "key": "pile.waves.spawn_gap_s",
+   "old": 0.4,
+   "new": 0.12,
+   "why": "bigger waves arrive as a flood; was 0.4"
+  },
+  {
+   "key": "pile.waves.hp_scale_from_wave",
+   "old": 10,
+   "new": 6,
+   "why": "toughness ramps earlier; was 10"
+  },
+  {
+   "key": "pile.waves.hp_scale_per_wave",
+   "old": 1.03,
+   "new": 1.06,
+   "why": "was 1.03"
+  },
+  {
+   "key": "pile.building",
+   "old": null,
+   "new": {
+    "columns": 8,
+    "floors": 20,
+    "rows_per_floor": 5,
+    "sill_row": 1,
+    "window_rows": 3.4
+   },
+   "why": "8-column, 20-floor skyscraper (tunable)"
+  },
+  {
+   "key": "weapons.machine_gun.range_px",
+   "old": 760,
+   "new": 720,
+   "why": "horizontal reach, whole street; was 760"
+  },
+  {
+   "key": "weapons.grenade.splash_damage",
+   "old": 70,
+   "new": 240,
+   "why": "per-unit: kills the units at the blast centre, wounds the rest (200 HP each); was 70"
+  },
+  {
+   "key": "weapons.grenade.splash_depth",
+   "old": 3,
+   "new": 2,
+   "why": "top 2 units of each column in the radius; was 3"
+  },
+  {
+   "key": "weapons.grenade.splash_radius_px",
+   "old": 60,
+   "new": 66,
+   "why": "was 60"
+  },
+  {
+   "key": "weapons.grenade.range_px",
+   "old": 520,
+   "new": 380,
+   "why": "horizontal reach (placement matters on a wide building); was 520"
+  },
+  {
+   "key": "weapons.molotov.burn_dps_per_layer",
+   "old": 25,
+   "new": 35,
+   "why": "per burning unit; 6 s burn now kills a unit; was 25"
+  },
+  {
+   "key": "weapons.molotov.splash_radius_px",
+   "old": 60,
+   "new": 66,
+   "why": "was 60"
+  },
+  {
+   "key": "weapons.molotov.burn_spread_per_s",
+   "old": 0.15,
+   "new": 0.25,
+   "why": "was 0.15"
+  },
+  {
+   "key": "weapons.molotov.range_px",
+   "old": 520,
+   "new": 380,
+   "why": "horizontal reach; was 520"
+  },
+  {
+   "key": "pile.bucket_px",
+   "old": 24,
+   "new": "(removed: derived from pile.building)",
+   "why": "heightfield-only"
+  },
+  {
+   "key": "pile.buckets",
+   "old": 30,
+   "new": "(removed: derived from pile.building)",
+   "why": "heightfield-only"
+  },
+  {
+   "key": "pile.layer_px",
+   "old": 36,
+   "new": "(removed: derived from pile.building)",
+   "why": "heightfield-only"
+  },
+  {
+   "key": "pile.window_sill_layers",
+   "old": [
+    2,
+    6,
+    10,
+    14,
+    18,
+    22
+   ],
+   "new": "(removed: derived from pile.building)",
+   "why": "heightfield-only"
+  },
+  {
+   "key": "pile.roof_layers",
+   "old": 26,
+   "new": "(removed: derived from pile.building)",
+   "why": "heightfield-only"
+  }
+ ]
+}

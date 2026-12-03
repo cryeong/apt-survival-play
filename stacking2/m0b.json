@@ -1,0 +1,81 @@
+{
+ "_note": "M0b2 prototype settings not in stacking.json: economy, hiring, aim, camera, rules, perf, layout, debug. The web build reads stacking.json and m0b.json next to index.html first, so either can be edited without re-exporting.",
+ "version": "m0b2-0.1",
+ "economy": {
+  "start_food": 400,
+  "food_per_s": 8,
+  "card_cooldown_s": 5.0
+ },
+ "fighters": {
+  "floor_min": 1,
+  "floor_max": 99,
+  "weapons": [
+   "machine_gun",
+   "grenade",
+   "molotov"
+  ],
+  "ignore_unlocks": true,
+  "muzzle_rows_above_floor": 2.0
+ },
+ "aim": {
+  "retarget_s": 0.4,
+  "focus_s": 3.0,
+  "focus_cooldown_s": 1.0,
+  "reticle_offset_px": 80,
+  "manual_enabled": true,
+  "manual_return_s": 2.0,
+  "hold_to_aim_s": 0.22,
+  "drag_to_aim_px": 18,
+  "min_cluster_layers": 3,
+  "lob_min_range_px": 48,
+  "lob_speed_px_s": 750,
+  "lob_arc_px": 110,
+  "grenade_roll_step_s": 0.15,
+  "runner_hit_radius_px": 13,
+  "profiles": {
+   "machine_gun": "peak",
+   "grenade": "cluster",
+   "molotov": "cluster"
+  },
+  "peak_window_bonus": 6.0
+ },
+ "camera": {
+  "drag_threshold_px": 14,
+  "inertia_decay_per_s": 3.5,
+  "follow_default": true,
+  "follow_anchor": 0.45,
+  "follow_speed": 2.5,
+  "roof_margin_px": 160
+ },
+ "rules": {
+  "last_resort_depth": 999,
+  "broken_window_costs_pip": true,
+  "god_mode": false
+ },
+ "perf": {
+  "tier": "low",
+  "adaptive": true,
+  "adaptive_frame_ms": 22,
+  "adaptive_hold_s": 2.0,
+  "adaptive_max_drops": 2,
+  "flames_max": 30,
+  "damage_numbers_max": 8,
+  "tracers_max": 24,
+  "projectile_hz": 60,
+  "measure_skip_s": 3.0,
+  "rebuild_hz": 12,
+  "cull_margin_px": 300,
+  "unit_sprite_px": 30,
+  "wobble": true
+ },
+ "layout": {
+  "hud_h": 84,
+  "tray_h": 150,
+  "street_h": 110
+ },
+ "debug": {
+  "overlay": false,
+  "stress_bodies": 400,
+  "stress_start_wave": 12
+ }
+}
