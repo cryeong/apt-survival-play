@@ -1,0 +1,287 @@
+{
+ "_note": "M0c-1 prototype settings not in stacking.json / rooftop.json: roster (one fighter per character, per-level abilities), aim, camera, rules, perf, layout, debug. Economy (Food, Water, beds, builds, floors) comes from rooftop.json.",
+ "version": "m0c-0.1",
+ "economy": {
+  "_note": "M0c: food_per_s 0 - income is rooftop.json base + Farms",
+  "start_food": 300,
+  "food_per_s": 0,
+  "card_cooldown_s": 5.0
+ },
+ "fighters": {
+  "floor_min": 1,
+  "floor_max": 99,
+  "ignore_unlocks": true,
+  "muzzle_rows_above_floor": 2.0,
+  "move_delay_s": 2.0,
+  "_note": "weapons/cards come from roster; muzzle in 27.5 px rows above the floor line",
+  "_note_move": "M0c: move uses rooftop.json fighters.move (2 s transit, 6 s cooldown)"
+ },
+ "aim": {
+  "retarget_s": 0.4,
+  "focus_s": 3.0,
+  "focus_cooldown_s": 1.0,
+  "reticle_offset_px": 80,
+  "manual_enabled": true,
+  "manual_return_s": 2.0,
+  "hold_to_aim_s": 0.22,
+  "drag_to_aim_px": 18,
+  "min_cluster_layers": 3,
+  "lob_min_range_px": 48,
+  "lob_speed_px_s": 750,
+  "lob_arc_px": 130,
+  "grenade_roll_step_s": 0.15,
+  "runner_hit_radius_px": 13,
+  "profiles": {
+   "machine_gun": "peak",
+   "grenade": "cluster",
+   "molotov": "cluster",
+   "sniper": "peak",
+   "shotgun": "peak"
+  },
+  "peak_window_bonus": 6.0
+ },
+ "camera": {
+  "drag_threshold_px": 14,
+  "inertia_decay_per_s": 3.5,
+  "follow_default": true,
+  "follow_anchor": 0.45,
+  "follow_speed": 2.5,
+  "roof_margin_px": 160
+ },
+ "rules": {
+  "last_resort_depth": 999,
+  "broken_window_costs_pip": true,
+  "god_mode": false
+ },
+ "perf": {
+  "tier": "low",
+  "adaptive": true,
+  "adaptive_frame_ms": 22,
+  "adaptive_hold_s": 2.0,
+  "adaptive_max_drops": 2,
+  "flames_max": 30,
+  "damage_numbers_max": 8,
+  "tracers_max": 24,
+  "projectile_hz": 60,
+  "measure_skip_s": 3.0,
+  "rebuild_hz": 12,
+  "cull_margin_px": 160,
+  "wobble": true,
+  "drawn_cap_floor": 1000,
+  "bench_fighters": 16
+ },
+ "layout": {
+  "hud_h": 124,
+  "tray_h": 150,
+  "street_h": 110
+ },
+ "debug": {
+  "overlay": false,
+  "stress_bodies": 600,
+  "stress_start_wave": 12
+ },
+ "roster": [
+  {
+   "id": "kid",
+   "name": "Slingshot Kid",
+   "weapon": "machine_gun",
+   "levels": [
+    {
+     "lv": 2,
+     "label": "Shoots 30% faster",
+     "mul": {
+      "rate_per_s": 1.3
+     }
+    },
+    {
+     "lv": 3,
+     "label": "Burst: 2 bullets per shot",
+     "set": {
+      "pellets": 2
+     }
+    },
+    {
+     "lv": 4,
+     "label": "Hollow shot: +35% damage",
+     "mul": {
+      "damage": 1.35
+     }
+    },
+    {
+     "lv": 5,
+     "label": "Burst: 3 bullets, bigger clip",
+     "mul": {
+      "clip": 1.5
+     },
+     "set": {
+      "pellets": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "wardrobe",
+   "name": "Wardrobe",
+   "weapon": "grenade",
+   "levels": [
+    {
+     "lv": 2,
+     "label": "Bigger blast (+25% radius)",
+     "mul": {
+      "splash_radius_px": 1.25
+     }
+    },
+    {
+     "lv": 3,
+     "label": "Throws 2 grenades at once",
+     "set": {
+      "lobs": 2
+     }
+    },
+    {
+     "lv": 4,
+     "label": "Heavy charge: +35% blast damage",
+     "mul": {
+      "splash_damage": 1.35,
+      "topple": 1.3
+     }
+    },
+    {
+     "lv": 5,
+     "label": "Throws 3 grenades at once",
+     "set": {
+      "lobs": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "auntie",
+   "name": "Mop Auntie",
+   "weapon": "molotov",
+   "levels": [
+    {
+     "lv": 2,
+     "label": "Fire burns 50% longer",
+     "mul": {
+      "burn_s": 1.5
+     }
+    },
+    {
+     "lv": 3,
+     "label": "Bigger fire (+30% area, +20% heat)",
+     "mul": {
+      "splash_radius_px": 1.3,
+      "burn_dps_per_layer": 1.2
+     }
+    },
+    {
+     "lv": 4,
+     "label": "Flames spread fast",
+     "set": {
+      "burn_spread_per_s": 0.8
+     }
+    },
+    {
+     "lv": 5,
+     "label": "Throws 2 bottles at once",
+     "set": {
+      "lobs": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "vale",
+   "name": "Vale",
+   "weapon": "sniper",
+   "placeholder": true,
+   "role": "storm rifle: pierce, then chain lightning",
+   "levels": [
+    {
+     "lv": 2,
+     "label": "Pierces 5 zombies",
+     "set": {
+      "pierce": 5
+     }
+    },
+    {
+     "lv": 3,
+     "label": "Chain lightning: jumps to 3 nearby",
+     "set": {
+      "chain": 3
+     }
+    },
+    {
+     "lv": 4,
+     "label": "Chain jumps to 5, +25% damage",
+     "mul": {
+      "damage": 1.25
+     },
+     "set": {
+      "chain": 5
+     }
+    },
+    {
+     "lv": 5,
+     "label": "Storm: fires 40% faster, chain 7",
+     "mul": {
+      "rate_per_s": 1.4
+     },
+     "set": {
+      "chain": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "bo",
+   "name": "Big Bo",
+   "weapon": "shotgun",
+   "placeholder": true,
+   "levels": [
+    {
+     "lv": 2,
+     "label": "9 pellets per shot",
+     "set": {
+      "pellets": 9
+     }
+    },
+    {
+     "lv": 3,
+     "label": "Knock-back blast (topple)",
+     "mul": {
+      "damage": 1.15
+     },
+     "set": {
+      "topple": 0.6
+     }
+    },
+    {
+     "lv": 4,
+     "label": "12 pellets per shot",
+     "set": {
+      "pellets": 12
+     }
+    },
+    {
+     "lv": 5,
+     "label": "Pumps 40% faster",
+     "mul": {
+      "rate_per_s": 1.4,
+      "reload_s": 0.7
+     }
+    }
+   ]
+  }
+ ],
+ "levels": {
+  "_note": "Max level 5. Upgrade cost is Water (rooftop.json fighters.upgrade_water, cost of reaching Lv2..5). Each level applies the character's roster[].levels[] entry: mul = multiply the base stat, set = replace it. Effects stack in order.",
+  "max": 5,
+  "chain": {
+   "radius_px": 95,
+   "damage_frac": 0.6,
+   "falloff": 0.85
+  }
+ }
+}
