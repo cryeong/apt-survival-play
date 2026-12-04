@@ -1,0 +1,144 @@
+{
+  "_note": "M0e day / night + weather. Clock: hour = start_hour + hours_per_wave x wave (snapped at each wave start, drifts forward inside a wave). Weather is rolled per wave from weather.weights with a run seed (pure function of seed + wave), keep_prob keeps the last one. Effects are read at wave start and are deliberately small. Set enabled false (or ?weather=0) to turn the whole thing off: noon light, clear sky, no effects.",
+  "enabled": true,
+  "day": {
+    "start_hour": 6.0,
+    "hours_per_wave": 2.5,
+    "est_wave_cycle_s": 75.0,
+    "colors": [
+      [
+        0,
+        "1a1a3a",
+        "06061a",
+        "6f7ab8"
+      ],
+      [
+        5,
+        "3a3060",
+        "120f2a",
+        "8a8fc0"
+      ],
+      [
+        7,
+        "e89a6a",
+        "6a7ab8",
+        "fff0e0"
+      ],
+      [
+        11,
+        "8ec5ff",
+        "3d78c8",
+        "ffffff"
+      ],
+      [
+        15,
+        "a8c8f0",
+        "4a70b0",
+        "ffffff"
+      ],
+      [
+        18,
+        "f0905a",
+        "5a3a7a",
+        "ffd8b8"
+      ],
+      [
+        20,
+        "4a2a5a",
+        "15122e",
+        "8a88c8"
+      ],
+      [
+        24,
+        "1a1a3a",
+        "06061a",
+        "6f7ab8"
+      ]
+    ],
+    "_colors_note": "[hour, sky near the ground, sky high up, world tint]"
+  },
+  "night": {
+    "from_hour": 20.0,
+    "to_hour": 5.0,
+    "label": "Night",
+    "effects": {
+      "bodies_mult": 1.12
+    },
+    "_effects_note": "+12% zombies in waves that start at night"
+  },
+  "fire_weapons": [
+    "molotov",
+    "flamethrower"
+  ],
+  "weather": {
+    "first_roll_wave": 2,
+    "keep_prob": 0.35,
+    "weights": {
+      "clear": 40,
+      "cloudy": 25,
+      "rain": 18,
+      "storm": 7,
+      "fog": 10
+    },
+    "types": {
+      "clear": {
+        "label": "Clear",
+        "effects": {}
+      },
+      "cloudy": {
+        "label": "Cloudy",
+        "effects": {},
+        "dim": 0.85,
+        "clouds": 4
+      },
+      "rain": {
+        "label": "Rain",
+        "effects": {
+          "water_mult": {
+            "rain": 1.5,
+            "basket": 1.5
+          }
+        },
+        "effect_text": "Rain Collectors +50% Water",
+        "dim": 0.8,
+        "clouds": 5,
+        "rain_drops": 70
+      },
+      "storm": {
+        "label": "Storm",
+        "effects": {
+          "water_mult": {
+            "rain": 2.0,
+            "basket": 2.0
+          },
+          "fire_mult": 0.75,
+          "bodies_mult": 1.1
+        },
+        "effect_text": "Rain x2 Water, fire -25%, +10% zombies",
+        "dim": 0.62,
+        "clouds": 6,
+        "rain_drops": 110,
+        "flash_every_s": [
+          5.0,
+          11.0
+        ]
+      },
+      "fog": {
+        "label": "Fog",
+        "effects": {
+          "range_mult": 0.85
+        },
+        "effect_text": "fighters see 15% less far",
+        "dim": 0.9,
+        "fog": 0.32
+      }
+    }
+  },
+  "perf": {
+    "rain_drops_max": 120,
+    "rain_len_px": 26,
+    "rain_speed_px_s": 950,
+    "rain_slant": 0.2,
+    "stars": 24
+  }
+}
