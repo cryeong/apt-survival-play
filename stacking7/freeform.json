@@ -1,0 +1,1916 @@
+{
+  "_note": "FIRST-PASS values, to be playtested. Built by data/build_rooftop_freeform.py; the JSON wins over ROOFTOP_FREEFORM_SPEC.md. Replaces rooftop.json view.grid (4x5 plots) and facilities.* placement; everything else in rooftop.json (rhythm, floors Food/Water, crest scaffold rule, fighters.move, economy base income) is unchanged and is referenced, not copied. No Energy. Per run, no persistence, no real-time or offline timers, no ads or money on the roof.",
+  "version": "rooftop-freeform-0.1",
+  "inherits": {
+    "file": "rooftop.json",
+    "keys": [
+      "rhythm",
+      "floors (Food, Water, build_s, attention)",
+      "roof_attack.crest.scaffold",
+      "fighters.move",
+      "economy.base_food_per_s",
+      "economy.base_water_per_s",
+      "economy.start_food",
+      "economy.start_water"
+    ]
+  },
+  "view": {
+    "grid": {
+      "cols": 8,
+      "rows": 10,
+      "cell_px": 75,
+      "origin_px": [
+        60,
+        150
+      ],
+      "cells": 80,
+      "baseline_tile_cells": 2,
+      "baseline_note": "one old 150 px plot = a 2 x 2 block of cells; the old 4 x 5 grid is exactly this grid at half resolution",
+      "cell_pt_iphone_se": 39.1,
+      "px_per_pt_iphone_se": 1.92
+    },
+    "hatch": {
+      "cells": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tap": "roster + crew sheet",
+      "access_cells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    "door": {
+      "cells": [
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "side": "right wall, top",
+      "tap": "scavenge sheet",
+      "access_cells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    "street_strip_rows": [
+      7,
+      8,
+      9
+    ],
+    "hit_min_px": 84,
+    "hit_note": "every facility, worker and button has a tap box of at least 84 px (44 pt) on its short side, padded outside the art",
+    "enter_leave": "unchanged from ROOFTOP_BASE_SPEC 1.1 (Roof button, tap roof, Back, Hatch, swipe down)",
+    "layout_px": {
+      "top_bar": [
+        0,
+        0,
+        720,
+        84
+      ],
+      "threat_strip": [
+        0,
+        84,
+        720,
+        56
+      ],
+      "roof_grid": [
+        60,
+        150,
+        600,
+        750
+      ],
+      "action_bar": [
+        0,
+        906,
+        720,
+        64
+      ],
+      "palette": [
+        0,
+        970,
+        720,
+        310
+      ]
+    }
+  },
+  "rubble": {
+    "cells": [
+      [
+        2,
+        8
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "clear_cost": 0,
+    "clear_mat": 3,
+    "clear_s": 2,
+    "note": "tap = a worker clears it for +3 Materials. Reachable early Materials, and the first thing the player learns the worker does."
+  },
+  "economy": {
+    "start_materials": 40,
+    "materials_cap": 400,
+    "materials_sources": [
+      "scavenging",
+      "rubble",
+      "demolish refund"
+    ],
+    "materials_enabled": true,
+    "materials_enabled_note": "Producer: Materials is an M0d experiment, build-only, never on hires, upgrades, stars or floors; set false to run Food+Water only. Owner decides after playing M0d-1.",
+    "materials_not_for_sale": true,
+    "no_ads_no_iap": true,
+    "refund": {
+      "demolish_pct": 0.5,
+      "applies_to": [
+        "food",
+        "mat"
+      ],
+      "water_pct": 0.0,
+      "cancel_build_pct": 0.5,
+      "levels_included": true,
+      "undo_s": 5,
+      "undo_pct": 1.0
+    },
+    "move": {
+      "free": true,
+      "worker_s": 3.0,
+      "output_paused_during_move": true
+    },
+    "repair": {
+      "water_per_cell_per_level": 2.5,
+      "min_water": 5,
+      "note": "baseline parity: 4-cell L1 = 10, L2 = 20, L3 = 30 Water"
+    },
+    "build_crew": "workers (section 4); the old build_slots 2 becomes 'workers present'; queue max 4",
+    "hurry": {
+      "water_per_2s_remaining": 1,
+      "enabled": true,
+      "note": "unchanged from rooftop.json; skips the worker walk too"
+    },
+    "caps": {
+      "facilities_total": 28,
+      "materials": 400
+    },
+    "materials_on": {
+      "build": true,
+      "facility_upgrade": false,
+      "worker_hire": false,
+      "fighter_hire": false,
+      "fighter_upgrade": false,
+      "floors": false
+    }
+  },
+  "shapes": {
+    "I2": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "ascii": [
+        "#",
+        "#"
+      ],
+      "rotations": 2
+    },
+    "I3": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "ascii": [
+        "#",
+        "#",
+        "#"
+      ],
+      "rotations": 2
+    },
+    "O4": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "ascii": [
+        "##",
+        "##"
+      ],
+      "rotations": 1
+    },
+    "L3": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "ascii": [
+        "#.",
+        "##"
+      ],
+      "rotations": 4
+    },
+    "T4": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "ascii": [
+        "###",
+        ".#."
+      ],
+      "rotations": 4
+    },
+    "L4": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "ascii": [
+        "#.",
+        "#.",
+        "##"
+      ],
+      "rotations": 4
+    }
+  },
+  "placement": {
+    "rotation_steps_deg": 90,
+    "mirror": false,
+    "valid_if": [
+      "all cells inside the grid",
+      "no cell on Hatch, Door, rubble or another facility",
+      "Food, Water, Materials affordable",
+      "unlock wave reached and max_count not reached",
+      "after placing, the Door and every facility still have a free edge-adjacent cell connected to the Hatch front (flood fill over 80 cells)"
+    ],
+    "suggest": {
+      "enabled": true,
+      "score": {
+        "crop_back_rows": 3,
+        "crop_in_strip": -4,
+        "next_to_tank_or_coop": 4,
+        "bed_near_hatch": 3,
+        "decoy_in_strip": 5,
+        "keeps_lane": 2,
+        "creates_dead_pocket": -5,
+        "near_last_placed": 1
+      },
+      "note": "the ghost opens at the best-scoring valid cell and rotation; one tap on the tick accepts"
+    },
+    "rotate_kick": "if the rotated ghost is invalid, try shifts of 1 cell (up, down, left, right) and keep the first valid one",
+    "drag": {
+      "ghost_lift_px": 110,
+      "snap": "cell",
+      "start_drag_px": 12
+    },
+    "one_finger": {
+      "catalog_tap": "ghost at suggestion",
+      "drag_ghost": "move",
+      "tap_empty_cell": "jump ghost there",
+      "rotate_button": "action bar",
+      "confirm": "tick",
+      "cancel": "cross or tap catalog card again",
+      "facility_tap": "popover: Upgrade / Rotate / Move / Demolish (+ Repair if wrecked)",
+      "no_long_press": true,
+      "no_pinch": true
+    }
+  },
+  "adjacency": {
+    "_note": "Edge-adjacent (not diagonal). Applies to crops (trellis, planter, corn) and counts each neighbour once. Total adjacency bonus on one crop is capped, so a perfect layout beats a random one by <= 30%.",
+    "tank": {
+      "to": [
+        "trellis",
+        "planter",
+        "corn"
+      ],
+      "pct_from_level": true
+    },
+    "coop": {
+      "to": [
+        "trellis",
+        "planter",
+        "corn"
+      ],
+      "pct": 10
+    },
+    "cap_pct": 30
+  },
+  "facilities": {
+    "trellis": {
+      "name": "Bean Trellis",
+      "kind": "crop",
+      "shape": "I3",
+      "max_count": 4,
+      "unlock_wave": 0,
+      "slice": true,
+      "names": [
+        "Bean Trellis",
+        "Tall Trellis"
+      ],
+      "cell_note": "narrow and cheap: fits a 1-wide gap",
+      "levels": [
+        {
+          "food": 40,
+          "water": 0,
+          "mat": 4,
+          "build_s": 6,
+          "hp": 150,
+          "food_per_s": 1.0,
+          "level": 1,
+          "cum_food": 40,
+          "cum_water": 0,
+          "cum_mat": 4,
+          "refund_food": 20,
+          "refund_mat": 2,
+          "power": 0,
+          "food_per_s_per_cell": 0.333,
+          "payback_s_marginal": 40,
+          "repair_water": 8
+        },
+        {
+          "food": 70,
+          "water": 10,
+          "mat": 8,
+          "build_s": 9,
+          "hp": 220,
+          "food_per_s": 1.9,
+          "level": 2,
+          "cum_food": 110,
+          "cum_water": 10,
+          "cum_mat": 12,
+          "refund_food": 55,
+          "refund_mat": 6,
+          "power": 0,
+          "food_per_s_per_cell": 0.633,
+          "payback_s_marginal": 78,
+          "repair_water": 15
+        }
+      ],
+      "upkeep": {},
+      "cells": 3,
+      "rotations": 2,
+      "max_level_in_slice": 2,
+      "ascii": [
+        "#",
+        "#",
+        "#"
+      ]
+    },
+    "planter": {
+      "name": "Planter Box",
+      "kind": "crop",
+      "shape": "O4",
+      "max_count": 4,
+      "unlock_wave": 0,
+      "slice": true,
+      "baseline": "Farm (rooftop.json facilities.farm): L1-L3 stats copied 1:1",
+      "names": [
+        "Planter Box",
+        "Raised Beds",
+        "Hydroponic Rack"
+      ],
+      "levels": [
+        {
+          "food": 60,
+          "water": 0,
+          "mat": 6,
+          "build_s": 8,
+          "hp": 250,
+          "food_per_s": 1.6,
+          "level": 1,
+          "cum_food": 60,
+          "cum_water": 0,
+          "cum_mat": 6,
+          "refund_food": 30,
+          "refund_mat": 3,
+          "power": 0,
+          "food_per_s_per_cell": 0.4,
+          "payback_s_marginal": 38,
+          "repair_water": 10
+        },
+        {
+          "food": 100,
+          "water": 15,
+          "mat": 12,
+          "build_s": 12,
+          "hp": 350,
+          "food_per_s": 3.0,
+          "level": 2,
+          "cum_food": 160,
+          "cum_water": 15,
+          "cum_mat": 18,
+          "refund_food": 80,
+          "refund_mat": 9,
+          "power": 0,
+          "food_per_s_per_cell": 0.75,
+          "payback_s_marginal": 71,
+          "repair_water": 20
+        },
+        {
+          "food": 160,
+          "water": 35,
+          "mat": 20,
+          "build_s": 16,
+          "hp": 450,
+          "food_per_s": 4.4,
+          "power": 1,
+          "level": 3,
+          "cum_food": 320,
+          "cum_water": 50,
+          "cum_mat": 38,
+          "refund_food": 160,
+          "refund_mat": 19,
+          "food_per_s_per_cell": 1.1,
+          "payback_s_marginal": 114,
+          "repair_water": 30
+        }
+      ],
+      "upkeep": {},
+      "cells": 4,
+      "rotations": 1,
+      "max_level_in_slice": 2,
+      "ascii": [
+        "##",
+        "##"
+      ]
+    },
+    "corn": {
+      "name": "Corn Plot",
+      "kind": "crop",
+      "shape": "L4",
+      "max_count": 2,
+      "unlock_wave": 4,
+      "slice": false,
+      "names": [
+        "Corn Plot",
+        "Corn Field"
+      ],
+      "cell_note": "best Food per cell, thirsty: needs a Water Tank next to it",
+      "levels": [
+        {
+          "food": 90,
+          "water": 0,
+          "mat": 9,
+          "build_s": 10,
+          "hp": 250,
+          "food_per_s": 1.9,
+          "level": 1,
+          "cum_food": 90,
+          "cum_water": 0,
+          "cum_mat": 9,
+          "refund_food": 45,
+          "refund_mat": 4,
+          "power": 0,
+          "food_per_s_per_cell": 0.475,
+          "payback_s_marginal": 47,
+          "repair_water": 10
+        },
+        {
+          "food": 150,
+          "water": 20,
+          "mat": 18,
+          "build_s": 14,
+          "hp": 350,
+          "food_per_s": 3.5,
+          "level": 2,
+          "cum_food": 240,
+          "cum_water": 20,
+          "cum_mat": 27,
+          "refund_food": 120,
+          "refund_mat": 13,
+          "power": 0,
+          "food_per_s_per_cell": 0.875,
+          "payback_s_marginal": 94,
+          "repair_water": 20
+        }
+      ],
+      "upkeep": {
+        "water_per_s": 0.08,
+        "waived_if_adjacent": "tank"
+      },
+      "cells": 4,
+      "rotations": 4,
+      "max_level_in_slice": 2,
+      "ascii": [
+        "#.",
+        "#.",
+        "##"
+      ]
+    },
+    "coop": {
+      "name": "Chicken Coop",
+      "kind": "stocked",
+      "shape": "L3",
+      "max_count": 2,
+      "unlock_wave": 2,
+      "slice": true,
+      "names": [
+        "Chicken Coop",
+        "Hen House"
+      ],
+      "cell_note": "eggs wait in the nest for a worker; manure helps neighbours",
+      "levels": [
+        {
+          "food": 45,
+          "water": 0,
+          "mat": 5,
+          "build_s": 8,
+          "hp": 200,
+          "egg_every_s": 10.0,
+          "egg_food": 12,
+          "nest_cap": 6,
+          "level": 1,
+          "cum_food": 45,
+          "cum_water": 0,
+          "cum_mat": 5,
+          "refund_food": 22,
+          "refund_mat": 2,
+          "power": 0,
+          "repair_water": 8
+        },
+        {
+          "food": 80,
+          "water": 10,
+          "mat": 9,
+          "build_s": 10,
+          "hp": 260,
+          "egg_every_s": 7.0,
+          "egg_food": 12,
+          "nest_cap": 8,
+          "level": 2,
+          "cum_food": 125,
+          "cum_water": 10,
+          "cum_mat": 14,
+          "refund_food": 62,
+          "refund_mat": 7,
+          "power": 0,
+          "repair_water": 15
+        }
+      ],
+      "upkeep": {
+        "food_per_s": 0.15
+      },
+      "cells": 3,
+      "rotations": 4,
+      "max_level_in_slice": 2,
+      "ascii": [
+        "#.",
+        "##"
+      ]
+    },
+    "basket": {
+      "name": "Rain Basket",
+      "kind": "water",
+      "shape": "I2",
+      "max_count": 6,
+      "unlock_wave": 0,
+      "slice": true,
+      "names": [
+        "Rain Basket",
+        "Rain Funnel"
+      ],
+      "cell_note": "small, fits any gap; less Water per cell than a Collector",
+      "levels": [
+        {
+          "food": 30,
+          "water": 0,
+          "mat": 3,
+          "build_s": 5,
+          "hp": 120,
+          "water_per_s": 0.25,
+          "level": 1,
+          "cum_food": 30,
+          "cum_water": 0,
+          "cum_mat": 3,
+          "refund_food": 15,
+          "refund_mat": 1,
+          "power": 0,
+          "water_per_s_per_cell": 0.125,
+          "repair_water": 5
+        },
+        {
+          "food": 55,
+          "water": 0,
+          "mat": 6,
+          "build_s": 8,
+          "hp": 180,
+          "water_per_s": 0.5,
+          "level": 2,
+          "cum_food": 85,
+          "cum_water": 0,
+          "cum_mat": 9,
+          "refund_food": 42,
+          "refund_mat": 4,
+          "power": 0,
+          "water_per_s_per_cell": 0.25,
+          "repair_water": 10
+        }
+      ],
+      "upkeep": {},
+      "cells": 2,
+      "rotations": 2,
+      "max_level_in_slice": 2,
+      "ascii": [
+        "#",
+        "#"
+      ]
+    },
+    "rain": {
+      "name": "Rain Collector",
+      "kind": "water",
+      "shape": "O4",
+      "max_count": 4,
+      "unlock_wave": 0,
+      "slice": true,
+      "baseline": "Rain Collector (rooftop.json facilities.rain): L1-L3 stats copied 1:1",
+      "names": [
+        "Rain Barrel",
+        "Gutter Array",
+        "Filter Tower"
+      ],
+      "levels": [
+        {
+          "food": 70,
+          "water": 0,
+          "mat": 7,
+          "build_s": 8,
+          "hp": 250,
+          "water_per_s": 0.6,
+          "level": 1,
+          "cum_food": 70,
+          "cum_water": 0,
+          "cum_mat": 7,
+          "refund_food": 35,
+          "refund_mat": 3,
+          "power": 0,
+          "water_per_s_per_cell": 0.15,
+          "repair_water": 10
+        },
+        {
+          "food": 100,
+          "water": 0,
+          "mat": 10,
+          "build_s": 12,
+          "hp": 350,
+          "water_per_s": 1.2,
+          "level": 2,
+          "cum_food": 170,
+          "cum_water": 0,
+          "cum_mat": 17,
+          "refund_food": 85,
+          "refund_mat": 8,
+          "power": 0,
+          "water_per_s_per_cell": 0.3,
+          "repair_water": 20
+        },
+        {
+          "food": 160,
+          "water": 20,
+          "mat": 20,
+          "build_s": 16,
+          "hp": 450,
+          "water_per_s": 2.0,
+          "power": 1,
+          "level": 3,
+          "cum_food": 330,
+          "cum_water": 20,
+          "cum_mat": 37,
+          "refund_food": 165,
+          "refund_mat": 18,
+          "water_per_s_per_cell": 0.5,
+          "repair_water": 30
+        }
+      ],
+      "upkeep": {},
+      "cells": 4,
+      "rotations": 1,
+      "max_level_in_slice": 2,
+      "ascii": [
+        "##",
+        "##"
+      ]
+    },
+    "tank": {
+      "name": "Water Tank",
+      "kind": "support",
+      "shape": "T4",
+      "max_count": 2,
+      "unlock_wave": 3,
+      "slice": false,
+      "names": [
+        "Water Tank",
+        "Cistern"
+      ],
+      "cell_note": "irrigates the crops it touches",
+      "levels": [
+        {
+          "food": 55,
+          "water": 0,
+          "mat": 8,
+          "build_s": 8,
+          "hp": 300,
+          "irrigate_pct": 20,
+          "level": 1,
+          "cum_food": 55,
+          "cum_water": 0,
+          "cum_mat": 8,
+          "refund_food": 27,
+          "refund_mat": 4,
+          "power": 0,
+          "repair_water": 10
+        },
+        {
+          "food": 90,
+          "water": 15,
+          "mat": 14,
+          "build_s": 12,
+          "hp": 400,
+          "irrigate_pct": 30,
+          "level": 2,
+          "cum_food": 145,
+          "cum_water": 15,
+          "cum_mat": 22,
+          "refund_food": 72,
+          "refund_mat": 11,
+          "power": 0,
+          "repair_water": 20
+        }
+      ],
+      "upkeep": {},
+      "cells": 4,
+      "rotations": 4,
+      "max_level_in_slice": 2,
+      "ascii": [
+        "###",
+        ".#."
+      ]
+    },
+    "cot": {
+      "name": "Cot",
+      "kind": "bed",
+      "shape": "I2",
+      "max_count": 4,
+      "unlock_wave": 0,
+      "slice": true,
+      "names": [
+        "Cot"
+      ],
+      "cell_note": "1 bed in 2 cells; slow sleeper",
+      "levels": [
+        {
+          "food": 25,
+          "water": 0,
+          "mat": 3,
+          "build_s": 4,
+          "hp": 100,
+          "beds": 1,
+          "rest_per_s": 3.0,
+          "level": 1,
+          "cum_food": 25,
+          "cum_water": 0,
+          "cum_mat": 3,
+          "refund_food": 12,
+          "refund_mat": 1,
+          "power": 0,
+          "repair_water": 5
+        }
+      ],
+      "upkeep": {},
+      "cells": 2,
+      "rotations": 2,
+      "max_level_in_slice": 1,
+      "ascii": [
+        "#",
+        "#"
+      ]
+    },
+    "bunk": {
+      "name": "Bunk Room",
+      "kind": "bed",
+      "shape": "O4",
+      "max_count": 4,
+      "unlock_wave": 0,
+      "slice": true,
+      "baseline": "Bunk Room (rooftop.json facilities.bunk): beds and costs copied 1:1",
+      "names": [
+        "Bunk Room",
+        "Dorm",
+        "Cosy Dorm"
+      ],
+      "levels": [
+        {
+          "food": 60,
+          "water": 0,
+          "mat": 6,
+          "build_s": 10,
+          "hp": 300,
+          "beds": 2,
+          "rest_per_s": 4.0,
+          "level": 1,
+          "cum_food": 60,
+          "cum_water": 0,
+          "cum_mat": 6,
+          "refund_food": 30,
+          "refund_mat": 3,
+          "power": 0,
+          "repair_water": 10
+        },
+        {
+          "food": 100,
+          "water": 10,
+          "mat": 10,
+          "build_s": 12,
+          "hp": 400,
+          "beds": 3,
+          "rest_per_s": 5.0,
+          "level": 2,
+          "cum_food": 160,
+          "cum_water": 10,
+          "cum_mat": 16,
+          "refund_food": 80,
+          "refund_mat": 8,
+          "power": 0,
+          "repair_water": 20
+        },
+        {
+          "food": 160,
+          "water": 20,
+          "mat": 16,
+          "build_s": 16,
+          "hp": 500,
+          "beds": 4,
+          "rest_per_s": 6.0,
+          "level": 3,
+          "cum_food": 320,
+          "cum_water": 30,
+          "cum_mat": 32,
+          "refund_food": 160,
+          "refund_mat": 16,
+          "power": 0,
+          "repair_water": 30
+        }
+      ],
+      "upkeep": {},
+      "cells": 4,
+      "rotations": 1,
+      "max_level_in_slice": 2,
+      "ascii": [
+        "##",
+        "##"
+      ]
+    },
+    "sandbags": {
+      "name": "Sandbags",
+      "kind": "decoy",
+      "shape": "I2",
+      "max_count": 6,
+      "unlock_wave": 3,
+      "slice": false,
+      "names": [
+        "Sandbags"
+      ],
+      "cell_note": "cheap crest decoy for the street strip; no output",
+      "levels": [
+        {
+          "food": 20,
+          "water": 0,
+          "mat": 2,
+          "build_s": 4,
+          "hp": 350,
+          "level": 1,
+          "cum_food": 20,
+          "cum_water": 0,
+          "cum_mat": 2,
+          "refund_food": 10,
+          "refund_mat": 1,
+          "power": 0,
+          "repair_water": 5
+        }
+      ],
+      "upkeep": {},
+      "cells": 2,
+      "rotations": 2,
+      "max_level_in_slice": 1,
+      "ascii": [
+        "#",
+        "#"
+      ]
+    }
+  },
+  "start_camp": {
+    "floors": 6,
+    "beds_base": 2,
+    "buildings": [
+      {
+        "id": "planter",
+        "level": 1,
+        "x": 0,
+        "y": 4,
+        "rot": 0
+      },
+      {
+        "id": "bunk",
+        "level": 1,
+        "x": 2,
+        "y": 4,
+        "rot": 0
+      },
+      {
+        "id": "rain",
+        "level": 1,
+        "x": 6,
+        "y": 4,
+        "rot": 0
+      }
+    ],
+    "workers": 1,
+    "worker_start_cell": [
+      2,
+      2
+    ],
+    "map_ascii": [
+      "..HH...D",
+      "..HH...D",
+      "........",
+      "........",
+      "PPBB..RR",
+      "PPBB..RR",
+      "........",
+      ".....xx.",
+      ".xx.....",
+      "...x.x.."
+    ],
+    "legend": "H hatch, D door, x rubble, P planter, B bunk, R rain collector, . free walkable cell",
+    "economy": {
+      "food_s": 4.6,
+      "water_s": 0.8,
+      "beds": 4,
+      "mat": 19,
+      "food_cost": 190
+    }
+  },
+  "sample_midgame_layout": {
+    "placed": [
+      {
+        "id": "planter",
+        "level": 2,
+        "x": 0,
+        "y": 3,
+        "rot": 0
+      },
+      {
+        "id": "planter",
+        "level": 1,
+        "x": 0,
+        "y": 5,
+        "rot": 0
+      },
+      {
+        "id": "tank",
+        "level": 1,
+        "x": 2,
+        "y": 3,
+        "rot": 1
+      },
+      {
+        "id": "coop",
+        "level": 1,
+        "x": 2,
+        "y": 5,
+        "rot": 0
+      },
+      {
+        "id": "trellis",
+        "level": 1,
+        "x": 5,
+        "y": 3,
+        "rot": 0
+      },
+      {
+        "id": "rain",
+        "level": 2,
+        "x": 6,
+        "y": 3,
+        "rot": 0
+      },
+      {
+        "id": "bunk",
+        "level": 2,
+        "x": 6,
+        "y": 5,
+        "rot": 0
+      },
+      {
+        "id": "basket",
+        "level": 1,
+        "x": 5,
+        "y": 6,
+        "rot": 0
+      },
+      {
+        "id": "cot",
+        "level": 1,
+        "x": 6,
+        "y": 7,
+        "rot": 0
+      },
+      {
+        "id": "basket",
+        "level": 1,
+        "x": 0,
+        "y": 8,
+        "rot": 0
+      },
+      {
+        "id": "sandbags",
+        "level": 1,
+        "x": 1,
+        "y": 9,
+        "rot": 1
+      },
+      {
+        "id": "sandbags",
+        "level": 1,
+        "x": 3,
+        "y": 9,
+        "rot": 1
+      }
+    ],
+    "map_ascii": [
+      "..HH...D",
+      "..HH...D",
+      "........",
+      "PP.W.tRR",
+      "PPWW.tRR",
+      "PPkW.tBB",
+      "PPkk.bBB",
+      ".....bc.",
+      "b.....c.",
+      "bssss..."
+    ],
+    "legend": "P planter, W tank, t trellis, k coop, R rain collector, b basket, B bunk, c cot, s sandbags, H hatch, D door, . walkable",
+    "economy": {
+      "food_s": 10.41,
+      "water_s": 1.9,
+      "beds": 6,
+      "mat": 87,
+      "food_cost": 815
+    }
+  },
+  "capacity_check": {
+    "buildable_cells": 74,
+    "cells_if_every_facility_maxed": 114,
+    "fill_ratio": 0.65,
+    "note": "space is the scarce thing, as in the old 21-wanted-for-19-plots"
+  },
+  "workers": {
+    "start": 1,
+    "max": 3,
+    "hire": [
+      {
+        "n": 2,
+        "food": 120,
+        "mat": 8,
+        "unlock_wave": 3
+      },
+      {
+        "n": 3,
+        "food": 240,
+        "mat": 20,
+        "unlock_wave": 8
+      }
+    ],
+    "hire_where": "Hatch sheet, Crew tab",
+    "names_pool": [
+      "Pip",
+      "Dot",
+      "Jo",
+      "Mags",
+      "Ravi",
+      "Lena"
+    ],
+    "walk": {
+      "speed_px_s": 150,
+      "cells_per_s": 2.0,
+      "time_basis": "real time at every roof-time setting (so a tap always resolves)",
+      "hidden_view": "walking is not simulated while the roof is closed; a trip's walking legs are folded into its timer"
+    },
+    "carry": {
+      "materials": 32,
+      "note": "only Materials count against the limit; Food and Water finds are banked on arrival"
+    },
+    "tasks": [
+      "build",
+      "upgrade",
+      "repair_not_needed",
+      "gather",
+      "scavenge",
+      "clear_rubble",
+      "move_facility"
+    ],
+    "task_priority_auto": [
+      "build / upgrade / move / rubble (queue order)",
+      "gather (nearest ripe first)",
+      "go home (Hatch front)"
+    ],
+    "queue_max_per_worker": 3,
+    "build_crew_speed": {
+      "1": 1.0,
+      "2": 1.7,
+      "note": "a second worker on the same site; 3 do not stack"
+    },
+    "gather": {
+      "ripe_s": 60,
+      "lump_s_of_output": 8,
+      "bonus_pct_of_output": 13,
+      "pickup_s": 1.5,
+      "applies_to": [
+        "crop",
+        "water"
+      ],
+      "eggs": "coop nests are stocked, not passive: eggs only arrive by gather",
+      "default": "auto, nearest ripe first, only when the worker has no build job and is not on a trip",
+      "ignored": "nothing is lost: the Ripe cue just waits (no decay, no cap loss)"
+    },
+    "repeat_last_job": {
+      "scavenge": {
+        "default_on_after_first_trip": true,
+        "needs": [
+          "no build job queued",
+          "not on alarm",
+          "Materials < 80% of cap"
+        ],
+        "pause_s_between": 3
+      }
+    },
+    "control": {
+      "select": "tap worker (ring)",
+      "order": "tap target: facility = build/gather, door = scavenge sheet, empty cell = station there",
+      "or": "tap a ripe facility: popover has 'Send worker' (nearest idle)",
+      "drag": false
+    }
+  },
+  "scavenge": {
+    "carry_limit": 32,
+    "routes": {
+      "short": {
+        "name": "Next Roof",
+        "unlock_wave": 0,
+        "time_s": 30,
+        "rolls": 2,
+        "base_fail": 0.03,
+        "weights": {
+          "scrap": 70,
+          "planks": 25,
+          "hardware": 3,
+          "food_crate": 2,
+          "water_jugs": 0
+        }
+      },
+      "std": {
+        "name": "Block Run",
+        "unlock_wave": 3,
+        "time_s": 50,
+        "rolls": 3,
+        "base_fail": 0.08,
+        "weights": {
+          "scrap": 55,
+          "planks": 30,
+          "hardware": 8,
+          "food_crate": 4,
+          "water_jugs": 3
+        }
+      },
+      "far": {
+        "name": "Hardware Store",
+        "unlock_wave": 8,
+        "time_s": 80,
+        "rolls": 4,
+        "base_fail": 0.15,
+        "weights": {
+          "scrap": 35,
+          "planks": 30,
+          "hardware": 15,
+          "food_crate": 8,
+          "water_jugs": 12
+        }
+      }
+    },
+    "loot": {
+      "scrap": {
+        "mat": 6
+      },
+      "planks": {
+        "mat": 10
+      },
+      "hardware": {
+        "mat": 16
+      },
+      "food_crate": {
+        "food": 60
+      },
+      "water_jugs": {
+        "water": 25
+      }
+    },
+    "risk": {
+      "formula": "clamp(base_fail * era_mult * (1 + per_wave * (wave - 1)) * (1.25 if a wave is active at departure), 0.02, 0.40) * (0.5 if the last trip failed)",
+      "per_wave": 0.04,
+      "era_mult": {
+        "1": 1.0,
+        "2": 1.2,
+        "3": 1.4
+      },
+      "active_wave_mult": 1.25,
+      "floor": 0.02,
+      "cap": 0.4,
+      "mercy_mult_after_fail": 0.5
+    },
+    "fail_outcomes": [
+      {
+        "id": "scared_off",
+        "weight": 70,
+        "return_at_pct_of_time": 50,
+        "loot_pct": 50,
+        "winded_s": 0
+      },
+      {
+        "id": "dropped_haul",
+        "weight": 30,
+        "return_at_pct_of_time": 70,
+        "loot_pct": 0,
+        "winded_s": 20
+      }
+    ],
+    "never": [
+      "worker lost or hurt for good",
+      "Food, Water or fighters lost",
+      "any effect on the tower fight"
+    ],
+    "era": {
+      "2": {
+        "time_mult": 1.2,
+        "loot_mult": 1.1,
+        "note": "flooded streets, by raft"
+      },
+      "3": {
+        "time_mult": 1.1,
+        "loot_mult": 1.2,
+        "note": "tech scrap"
+      }
+    },
+    "recall": {
+      "allowed": true,
+      "loot_pct": 0.5
+    },
+    "ui": {
+      "door_tap": "sheet with 3 route cards (time, expected Materials, risk %, danger word); Send = 1 tap on a card; last route is pre-selected",
+      "result": "toast, never a modal"
+    },
+    "ev": {
+      "short": {
+        "mat": 14.36,
+        "food": 2.4,
+        "water": 0.0,
+        "mat_s": 0.48,
+        "food_s": 0.08,
+        "water_s": 0.0
+      },
+      "std": {
+        "mat": 22.74,
+        "food": 7.2,
+        "water": 2.25,
+        "mat_s": 0.45,
+        "food_s": 0.14,
+        "water_s": 0.04
+      },
+      "far": {
+        "mat": 30.0,
+        "food": 19.2,
+        "water": 12.0,
+        "mat_s": 0.38,
+        "food_s": 0.24,
+        "water_s": 0.15
+      }
+    }
+  },
+  "fatigue": {
+    "range": [
+      0,
+      100
+    ],
+    "gain_per_engaged_s": 0.6,
+    "engaged": "fighter has a target and is firing or reloading",
+    "idle_recovery_per_s": 0.3,
+    "idle_applies": "in the window with no target (also during the rest phase if not resting)",
+    "states": {
+      "fresh": [
+        0,
+        34
+      ],
+      "tired": [
+        35,
+        69
+      ],
+      "exhausted": [
+        70,
+        100
+      ]
+    },
+    "effect": {
+      "fire_rate_mult": {
+        "fresh": 1.0,
+        "tired": 0.88,
+        "exhausted": 0.7
+      },
+      "reload_time_div_by": {
+        "fresh": 1.0,
+        "tired": 0.88,
+        "exhausted": 0.7
+      },
+      "damage": "unchanged",
+      "floor_mult": 0.7,
+      "no_other_effect": true
+    },
+    "rest": {
+      "on": "a free bed on the roof (pooled; beds >= fighters, so one is always free)",
+      "rate_by_bed": "facilities.<bed>.levels[].rest_per_s (best free bed first)",
+      "transit_s_each_way": 2.0,
+      "return_lead_s": 1.0,
+      "rest_phase_s": 12.0,
+      "usable_rest_s": 7.0,
+      "hp_regen": false,
+      "stops_at": 10
+    },
+    "auto_rest": {
+      "default": true,
+      "only_in": "rest phase between waves",
+      "min_fatigue": 25,
+      "blocked_if": [
+        "window has contact or attackers",
+        "pile unit within 200 px of the window"
+      ],
+      "returns_at": "wave start - lead",
+      "setting": "Auto-rest on/off in settings and on the Hatch sheet"
+    },
+    "manual_rest": {
+      "allowed_if": "no contact at its window",
+      "ends_at": "fatigue <= 10 or Recall tap",
+      "chip": "'N tired: Rest all?' in the rest phase when auto-rest is off; 'X exhausted' chip in a wave (no modal)"
+    },
+    "ui": {
+      "icon": "yawn / z",
+      "bar": "3-colour pip bar under the fighter portrait",
+      "roster": "fatigue and bed shown on the Hatch roster"
+    },
+    "calibration": {
+      "engaged_s_by_wave": {
+        "3": 17,
+        "6": 26,
+        "10": 41,
+        "14": 61,
+        "17": 79,
+        "20": 99
+      },
+      "fatigue_after_wave_with_auto_rest": {
+        "cot_3.0": {
+          "1": 4,
+          "2": 10,
+          "3": 17,
+          "4": 7,
+          "5": 17,
+          "6": 12,
+          "7": 8,
+          "8": 7,
+          "9": 8,
+          "10": 12,
+          "11": 18,
+          "12": 28,
+          "13": 40,
+          "14": 55,
+          "15": 74,
+          "16": 79,
+          "17": 79,
+          "18": 79,
+          "19": 79,
+          "20": 79,
+          "21": 79,
+          "22": 79
+        },
+        "bunk_L1_4.0": {
+          "1": 4,
+          "2": 10,
+          "3": 17,
+          "4": 0,
+          "5": 10,
+          "6": 0,
+          "7": 14,
+          "8": 6,
+          "9": 0,
+          "10": 21,
+          "11": 20,
+          "12": 23,
+          "13": 28,
+          "14": 37,
+          "15": 49,
+          "16": 64,
+          "17": 72,
+          "18": 72,
+          "19": 72,
+          "20": 72,
+          "21": 72,
+          "22": 72
+        },
+        "bunk_L2_5.0": {
+          "1": 4,
+          "2": 10,
+          "3": 17,
+          "4": 0,
+          "5": 10,
+          "6": 0,
+          "7": 14,
+          "8": 0,
+          "9": 18,
+          "10": 8,
+          "11": 1,
+          "12": 0,
+          "13": 0,
+          "14": 2,
+          "15": 7,
+          "16": 15,
+          "17": 27,
+          "18": 44,
+          "19": 64,
+          "20": 65,
+          "21": 65,
+          "22": 65
+        },
+        "bunk_L3_6.0": {
+          "1": 4,
+          "2": 10,
+          "3": 17,
+          "4": 0,
+          "5": 10,
+          "6": 0,
+          "7": 14,
+          "8": 0,
+          "9": 18,
+          "10": 1,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 2,
+          "17": 7,
+          "18": 16,
+          "19": 29,
+          "20": 47,
+          "21": 58,
+          "22": 58
+        }
+      },
+      "note": "analytic, bodies 24 + 14(n-1) + 1.1(n-1)^2 at 0.13 s apart + 10 s clearing; to be verified by the probe"
+    }
+  },
+  "crest": {
+    "map": "tower column c -> roof column c (8 = 8, exact)",
+    "strip_rows": [
+      7,
+      8,
+      9
+    ],
+    "hits": [
+      {
+        "column": "c",
+        "frac_of_max_hp": 0.4
+      },
+      {
+        "column": "c-1 and c+1",
+        "frac_of_max_hp": 0.2
+      }
+    ],
+    "rule": "in each hit column, the FRONTMOST working facility with a cell in the strip takes the damage; a facility is hit at most once per crest; wrecked facilities do not shield",
+    "max_facilities_hit_per_crest": 3,
+    "wrecked": "output and rest stop, investment kept, repair costs Water (economy.repair)",
+    "scaffold": "unchanged (floor job cancelled, 50% Food back)",
+    "workers_and_fighters_safe": true,
+    "baseline_diff": "baseline hit every street-edge tile in 2 columns for 40%; this hits at most 3 facilities for 40/20/20"
+  },
+  "attention": {
+    "budget_s_per_wave": 30,
+    "typical_s_per_wave": 12,
+    "median_target_s": 15,
+    "p90_target_s": 30,
+    "taps_median_target": 10,
+    "taps_p90_target": 16,
+    "rule": "Any roof action a player must do each wave to keep pace with the intended difficulty curve is a design bug if the total passes 30 s. Fix by automating it, not by asking players to be quicker.",
+    "zero_input_floor": "a run with no roof taps after the start camp (auto-rest and auto-gather on) must reach at least the m0c 'never opens the roof' median (13.8 waves) and lose nothing it already owns",
+    "actions": {
+      "build_suggested": {
+        "taps": 2,
+        "s": 3.0
+      },
+      "build_manual": {
+        "taps": 5,
+        "s": 7.0
+      },
+      "upgrade_facility": {
+        "taps": 2,
+        "s": 2.5
+      },
+      "fighter_star": {
+        "taps": 2,
+        "s": 2.5
+      },
+      "demolish": {
+        "taps": 3,
+        "s": 3.5
+      },
+      "move_facility": {
+        "taps": 4,
+        "s": 6.0
+      },
+      "rotate_in_place": {
+        "taps": 4,
+        "s": 5.0
+      },
+      "first_scavenge": {
+        "taps": 2,
+        "s": 3.0
+      },
+      "repeat_scavenge": {
+        "taps": 0,
+        "s": 0.0
+      },
+      "hire_worker": {
+        "taps": 3,
+        "s": 4.0
+      },
+      "order_worker": {
+        "taps": 2,
+        "s": 3.0
+      },
+      "rest_all": {
+        "taps": 1,
+        "s": 1.0
+      },
+      "accept_suggestion_chip": {
+        "taps": 1,
+        "s": 1.5
+      },
+      "enter_and_leave": {
+        "taps": 2,
+        "s": 2.0
+      }
+    },
+    "typical_wave": [
+      "enter_and_leave",
+      "accept_suggestion_chip",
+      "build_suggested",
+      "upgrade_facility",
+      "fighter_star"
+    ]
+  },
+  "perf": {
+    "cells": 80,
+    "facilities_max": 28,
+    "workers_max": 3,
+    "animated_entities_max": 24,
+    "chickens_drawn_max": 6,
+    "sleeping_fighter_sprites_max": 8,
+    "particles_max": 20,
+    "draw_calls_max": 12,
+    "draw": "one 8x10 TileMap ground layer (static), facilities as Sprite2D from one atlas (<= 28), a separate dynamic CanvasItem for workers, chickens, progress rings and the ghost; static layers redraw only when the layout changes",
+    "path": "flood fill from the Hatch front and Door front over 80 cells when the layout changes (validation + 'reachable' flag); a worker order is one A* over <= 80 nodes; no per-frame path work",
+    "tick_hz": {
+      "roof_open": 10,
+      "roof_closed": 4
+    },
+    "no_per_frame_allocation": true,
+    "pool": [
+      "popover",
+      "toast",
+      "ghost",
+      "worker sprites",
+      "chicken sprites"
+    ],
+    "se_gate": "roof view average >= 55 fps and no frame > 50 ms on iPhone SE 2nd gen Safari, measured with the rooftop at 22 facilities, 3 workers and 12 fighters; if it fails, lower facilities_max first, then animated_entities_max"
+  },
+  "floors_materials": {
+    "enabled": false,
+    "base": 5,
+    "growth": 1.3,
+    "table": [
+      {
+        "extra": 1,
+        "floor": 7,
+        "mat": 5
+      },
+      {
+        "extra": 2,
+        "floor": 8,
+        "mat": 6
+      },
+      {
+        "extra": 3,
+        "floor": 9,
+        "mat": 8
+      },
+      {
+        "extra": 4,
+        "floor": 10,
+        "mat": 11
+      },
+      {
+        "extra": 5,
+        "floor": 11,
+        "mat": 14
+      },
+      {
+        "extra": 6,
+        "floor": 12,
+        "mat": 19
+      },
+      {
+        "extra": 7,
+        "floor": 13,
+        "mat": 24
+      },
+      {
+        "extra": 8,
+        "floor": 14,
+        "mat": 31
+      },
+      {
+        "extra": 9,
+        "floor": 15,
+        "mat": 41
+      },
+      {
+        "extra": 10,
+        "floor": 16,
+        "mat": 53
+      },
+      {
+        "extra": 11,
+        "floor": 17,
+        "mat": 69
+      },
+      {
+        "extra": 12,
+        "floor": 18,
+        "mat": 90
+      },
+      {
+        "extra": 13,
+        "floor": 19,
+        "mat": 116
+      },
+      {
+        "extra": 14,
+        "floor": 20,
+        "mat": 151
+      }
+    ],
+    "note": "added to the existing Food + Water floor cost; floors can be left Food + Water only (open question 5)"
+  },
+  "fighters": {
+    "fatigue_applies": true,
+    "bed_cap_total": 5,
+    "bed_cap_note": "Producer 2026-12-04: total beds capped at the number of unique fighters that exist (5 today); raise only when a new fighter ships",
+    "slice_fighter_cap": 12,
+    "beds_note": "fighter cap = min(beds, pile.caps.fighters, roster size); the m0c data currently caps fighters at 12 and the roster at 5"
+  },
+  "slice": {
+    "name": "M0d-1 (name for Producer to confirm)",
+    "built_on": "copy of game/data/m0c + scripts/m0c",
+    "facilities": [
+      "trellis",
+      "planter",
+      "coop",
+      "basket",
+      "rain",
+      "cot",
+      "bunk"
+    ],
+    "facility_levels_max": 2,
+    "workers_max": 2,
+    "routes": [
+      "short",
+      "std"
+    ],
+    "off": [
+      "corn",
+      "tank",
+      "sandbags",
+      "far route",
+      "third worker",
+      "era 2-3 loot",
+      "floor Materials",
+      "L3",
+      "Power",
+      "flyers"
+    ],
+    "fighter_ladders": "FIGHTER_LADDERS.md effects marked BUILT only",
+    "floors_max_in_slice": 10
+  },
+  "telemetry": [
+    "roof_seconds_per_wave",
+    "roof_taps_per_wave",
+    "placements",
+    "rotations",
+    "invalid_confirm_taps",
+    "moves",
+    "demolishes",
+    "undos",
+    "worker_idle_pct",
+    "gathers",
+    "trips_by_route_and_outcome",
+    "materials_banked_spent",
+    "fatigue_state_time_share",
+    "auto_rests",
+    "manual_rests",
+    "crest_facility_hits"
+  ],
+  "_m0d_changes": [
+    {
+      "key": "economy.materials_on",
+      "old": null,
+      "new": {
+        "build": true,
+        "facility_upgrade": false,
+        "worker_hire": false,
+        "fighter_hire": false,
+        "fighter_upgrade": false,
+        "floors": false
+      },
+      "why": "Producer decision 2: Materials are build-only, never on hires, upgrades, stars or floors. Read literally: only NEW facility builds cost Materials; facility L2 upgrades and worker #2 drop their Materials column (spec 2.3 / 4.1 list some)."
+    },
+    {
+      "key": "slice.workers_max",
+      "old": 2,
+      "new": 2,
+      "why": "slice: 1 free + 1 hire (third worker out)"
+    },
+    {
+      "key": "fighters.bed_cap_total",
+      "old": 5,
+      "new": 5,
+      "why": "Producer decision 1 (unchanged)"
+    },
+    {
+      "key": "fighters.slice_fighter_cap",
+      "old": 12,
+      "new": 12,
+      "why": "Producer decision 5 (unchanged until an iPhone log passes)"
+    },
+    {
+      "key": "slice.floors_max_in_slice",
+      "old": null,
+      "new": 10,
+      "why": "unchanged from m0c perf gate (floors 10)"
+    },
+    {
+      "key": "fatigue.auto_rest.default",
+      "old": true,
+      "new": true,
+      "why": "spec 6.1 / open question 7 default: on"
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "pile": {
+    "_note": "M0c unit lattice, 3 enemy classes (pile.classes). Units: px at the 720-wide viewport; a row is a quarter floor; a unit spans its class rows; slope_max in rows per column. Built by game/tools/make_m0c_data.py from docs/design/data/stacking.json.",
+    "hp_per_body": 200,
+    "sim_hz": 20,
+    "slope_max": 5,
+    "flow_max_per_tick": 1,
+    "edge_is_wall": true,
+    "fall_damage_per_layer": 4,
+    "stun_s": 1.5,
+    "loose_time_s": 1.5,
+    "shove_fraction_per_topple": 0.3,
+    "shove_layers": 2,
+    "splash_falloff_edge": 0.4,
+    "runner_speed_px_s": 90,
+    "climb_speed_px_s": 120,
+    "attract_radius_px": 160,
+    "herd_strength": 0.6,
+    "smell_window_prob": 0.4,
+    "contact_dps_per_attacker": 20,
+    "max_attackers_per_window": 3,
+    "boards_hp": 400,
+    "boards_regen_per_s": 5,
+    "fighter_hp": 300,
+    "crest_seconds": 2.0,
+    "integrity_pips": 5,
+    "last_resort": {
+      "radius_px": 240,
+      "damage": 400,
+      "topple": 1.0
+    },
+    "infest": {
+      "per_attacker_per_s": 4,
+      "fighter_dps_at_100": 15,
+      "spread_after_s": 10,
+      "reboard_cost_food": 50
+    },
+    "caps": {
+      "runners": {
+        "low": 60,
+        "mid": 100,
+        "high": 150
+      },
+      "specials": 12,
+      "flyers": 16,
+      "projectiles": 64,
+      "fighters": 12,
+      "pile_body_cap": 2400,
+      "drawn_sprites": {
+        "low": 1300,
+        "mid": 1800,
+        "high": 2400
+      },
+      "movers": 200
+    },
+    "waves": {
+      "bodies_base": 24,
+      "bodies_per_wave": 14,
+      "bodies_quadratic": 1.1,
+      "hp_scale_from_wave": 6,
+      "hp_scale_per_wave": 1.07,
+      "first_wave_delay_s": 20,
+      "rest_s": 12,
+      "streams": [
+        2,
+        4
+      ],
+      "stream_sigma_px": [
+        50,
+        110
+      ],
+      "uniform_share": 0.15,
+      "spawn_gap_s": 0.13,
+      "mix": {
+        "small_share": 0.55,
+        "big_from_wave": 6,
+        "big_share_start": 0.04,
+        "big_share_per_wave": 0.01,
+        "big_share_max": 0.12
+      }
+    },
+    "cell_w_px": 30.0,
+    "cell_h_px": 27.5,
+    "body_px": 110.0,
+    "classes": [
+      {
+        "id": "small",
+        "name": "Crawler",
+        "rows": 1,
+        "body_px": 58,
+        "w_px": 46,
+        "hp": 85,
+        "speed_mul": 1.25,
+        "climb_mul": 1.15
+      },
+      {
+        "id": "human",
+        "name": "Walker",
+        "rows": 2,
+        "body_px": 110,
+        "w_px": 80,
+        "hp": 200,
+        "speed_mul": 1.0,
+        "climb_mul": 1.0
+      },
+      {
+        "id": "big",
+        "name": "Brute",
+        "rows": 3,
+        "body_px": 176,
+        "w_px": 128,
+        "hp": 950,
+        "speed_mul": 0.55,
+        "climb_mul": 0.5,
+        "heavy": true,
+        "crush_damage": 110,
+        "shove_topple": 0.35
+      }
+    ],
+    "trickle_rows": 5,
+    "fall_gravity_px_s2": 2200.0,
+    "building": {
+      "columns": 8,
+      "floors": 20,
+      "rows_per_floor": 4,
+      "sill_row": 0,
+      "window_bottom_px": 12,
+      "window_h_px": 84
+    }
+  },
+  "weapons": {
+    "machine_gun": {
+      "name": "Machine Gun",
+      "role": "Precision: runners, specials, thin piles, flyers",
+      "kind": "hitscan",
+      "cost_food": 75,
+      "unlock": "start",
+      "damage": 14,
+      "rate_per_s": 14,
+      "clip": 56,
+      "reload_s": 2.0,
+      "range_px": 720,
+      "spread_deg_auto": 3.0,
+      "spread_deg_manual": 0.8,
+      "splash_damage": 0,
+      "splash_radius_px": 0,
+      "splash_depth": 0,
+      "topple": 0.0,
+      "burn_dps_per_layer": 0,
+      "burn_s": 0,
+      "fire_cooldown_s": null,
+      "upgrades": [
+        {
+          "star": 2,
+          "cost_water": 50,
+          "change": "damage 21"
+        },
+        {
+          "star": 3,
+          "cost_water": 100,
+          "change": "Spray: also hits both neighbouring buckets for 50%"
+        }
+      ],
+      "eff_hp_per_s_thick_pile": 131,
+      "eff_bodies_per_s": 0.65,
+      "food_per_body_per_s": 115
+    },
+    "grenade": {
+      "name": "Grenade",
+      "role": "Generalist splash; rolls downhill, so aim at the peak",
+      "kind": "lob_roll",
+      "cost_food": 125,
+      "unlock": "start",
+      "damage": 0,
+      "rate_per_s": null,
+      "clip": 1,
+      "reload_s": 3.0,
+      "range_px": 420,
+      "spread_deg_auto": 0,
+      "spread_deg_manual": 0,
+      "lob_scatter_px_auto": 24,
+      "lob_scatter_px_manual": 0,
+      "fuse_s": 1.2,
+      "roll_buckets_max": 3,
+      "splash_damage": 240,
+      "splash_radius_px": 120,
+      "splash_depth": 6,
+      "topple": 0.4,
+      "burn_dps_per_layer": 0,
+      "burn_s": 0,
+      "upgrades": [
+        {
+          "star": 2,
+          "cost_water": 50,
+          "change": "Sticky: no roll, fuse 0.8 s, splash 90"
+        },
+        {
+          "star": 3,
+          "cost_water": 100,
+          "change": "radius 84, reload 2.2 s"
+        }
+      ],
+      "eff_hp_per_s_thick_pile": 245,
+      "eff_bodies_per_s": 1.23,
+      "food_per_body_per_s": 102
+    },
+    "molotov": {
+      "name": "Molotov",
+      "role": "Burn: thick piles, undercuts them, stops herding",
+      "kind": "lob",
+      "cost_food": 125,
+      "unlock": "wave 5",
+      "damage": 20,
+      "rate_per_s": null,
+      "clip": 1,
+      "reload_s": 6.0,
+      "range_px": 420,
+      "lob_scatter_px_auto": 24,
+      "lob_scatter_px_manual": 0,
+      "splash_damage": 0,
+      "splash_radius_px": 120,
+      "splash_depth": 6,
+      "topple": 0.1,
+      "burn_dps_per_layer": 35,
+      "burn_s": 6.0,
+      "burn_spread_per_s": 0.3,
+      "upgrades": [
+        {
+          "star": 2,
+          "cost_water": 50,
+          "change": "burn 9 s"
+        },
+        {
+          "star": 3,
+          "cost_water": 100,
+          "change": "Napalm: burn 40/layer/s, spread 0.35/s"
+        }
+      ],
+      "eff_hp_per_s_thick_pile": 378,
+      "eff_bodies_per_s": 1.89,
+      "food_per_body_per_s": 66
+    },
+    "sniper": {
+      "name": "Sniper Rifle",
+      "_placeholder": true,
+      "role": "Placeholder: slow, heavy, piercing shot - answers Brutes",
+      "kind": "hitscan",
+      "cost_food": 150,
+      "unlock": "wave 4",
+      "damage": 200,
+      "rate_per_s": 0.9,
+      "clip": 5,
+      "reload_s": 2.5,
+      "range_px": 900,
+      "spread_deg_auto": 0.6,
+      "spread_deg_manual": 0.0,
+      "pierce": 3,
+      "pellets": 1,
+      "splash_damage": 0,
+      "splash_radius_px": 0,
+      "splash_depth": 0,
+      "topple": 0.15,
+      "burn_dps_per_layer": 0,
+      "burn_s": 0
+    },
+    "shotgun": {
+      "name": "Shotgun",
+      "_placeholder": true,
+      "role": "Placeholder: short-range cone - clears the face of a pile at a window",
+      "kind": "hitscan",
+      "cost_food": 100,
+      "unlock": "wave 2",
+      "damage": 30,
+      "rate_per_s": 1.4,
+      "clip": 6,
+      "reload_s": 2.2,
+      "range_px": 260,
+      "spread_deg_auto": 14.0,
+      "spread_deg_manual": 10.0,
+      "pierce": 1,
+      "pellets": 7,
+      "splash_damage": 0,
+      "splash_radius_px": 0,
+      "splash_depth": 0,
+      "topple": 0.25,
+      "burn_dps_per_layer": 0,
+      "burn_s": 0
+    }
+  },
+  "_m0c_changes": [
+    {
+      "key": "pile.cell_w_px",
+      "old": null,
+      "new": 30.0,
+      "why": "lattice column; 24 columns, 3 per building column (v3)"
+    },
+    {
+      "key": "pile.cell_h_px",
+      "old": null,
+      "new": 27.5,
+      "why": "row = a quarter floor (110 px); small units span 1 row, human 2, big 3; was 55"
+    },
+    {
+      "key": "pile.body_px",
+      "old": null,
+      "new": 110.0,
+      "why": "human body height (other classes in pile.classes); was 104"
+    },
+    {
+      "key": "pile.classes",
+      "old": null,
+      "new": [
+        {
+          "id": "small",
+          "name": "Crawler",
+          "rows": 1,
+          "body_px": 58,
+          "w_px": 46,
+          "hp": 85,
+          "speed_mul": 1.25,
+          "climb_mul": 1.15
+        },
+        {
+          "id": "human",
+          "name": "Walker",
+          "rows": 2,
+          "body_px": 110,
+          "w_px": 80,
+          "hp": 200,
+          "speed_mul": 1.0,
+          "climb_mul": 1.0
+        },
+        {
+          "id": "big",
+          "name": "Brute",
+          "rows": 3,
+          "body_px": 176,
+          "w_px": 128,
+          "hp": 950,
+          "speed_mul": 0.55,
+          "climb_mul": 0.5,
+          "heavy": true,
+          "crush_damage": 110,
+          "shove_topple": 0.35
+        }
+      ],
+      "why": "v4 mixed sizes: small = v2 size, human = v3 size, big = 1.6 floors tall, slow, heavy (crushes the 2 units it lands on, is never shoved, others climb on it); new"
+    },
+    {
+      "key": "pile.slope_max",
+      "old": 1.5,
+      "new": 5,
+      "why": "rows (27.5 px) of step between neighbouring columns: same 137 px as v3's 2.5 x 55"
+    },
+    {
+      "key": "pile.flow_max_per_tick",
+      "old": 0.6,
+      "new": 1,
+      "why": "units per column pair per tick (relax moves more when the step is large)"
+    },
+    {
+      "key": "pile.trickle_rows",
+      "old": null,
+      "new": 5,
+      "why": "slides with excess under this take no fall damage; v3 2.5 rows of 55 px"
+    },
+    {
+      "key": "pile.fall_damage_per_layer",
+      "old": 15,
+      "new": 4,
+      "why": "per 27.5 px row fallen; v3 8 per 55 px row"
+    },
+    {
+      "key": "pile.shove_layers",
+      "old": 3,
+      "new": 2,
+      "why": "top units shoved per column by a topple (heavy units never)"
+    },
+    {
+      "key": "pile.fall_gravity_px_s2",
+      "old": null,
+      "new": 2200.0,
+      "why": "drop animation speed"
+    },
+    {
+      "key": "pile.runner_speed_px_s",
+      "old": 70,
+      "new": 90,
+      "why": "street speed (x class speed_mul)"
+    },
+    {
+      "key": "pile.climb_speed_px_s",
+      "old": 45,
+      "new": 120,
+      "why": "climb speed (x class climb_mul)"
+    },
+    {
+      "key": "pile.attract_radius_px",
+      "old": 120,
+      "new": 160,
+      "why": "unchanged from v3"
+    },
+    {
+      "key": "pile.integrity_pips",
+      "old": 3,
+      "new": 5,
+      "why": "unchanged"
+    },
+    {
+      "key": "pile.caps.fighters",
+      "old": 12,
+      "new": 12,
+      "why": "M0c-1 perf gate: Producer cap 16 LOWERED to 12 - headless Chromium (iPhone size) missed avg 55 fps / max 50 ms with 16 fighters on 12 floors (DPR2 19 fps, DPR1 39 fps); fighter cap = min(beds, this); one per character still applies. Restore to 16 if the owner's iPhone SE log passes"
+    },
+    {
+      "key": "pile.caps.projectiles",
+      "old": 48,
+      "new": 64,
+      "why": "unchanged"
+    },
+    {
+      "key": "pile.caps.pile_body_cap",
+      "old": 1200,
+      "new": 2400,
+      "why": "small units are numerous; was 1500"
+    },
+    {
+      "key": "pile.caps.movers",
+      "old": null,
+      "new": 200,
+      "why": "unchanged"
+    },
+    {
+      "key": "pile.caps.drawn_sprites",
+      "old": {
+        "low": 90,
+        "mid": 120,
+        "high": 200
+      },
+      "new": {
+        "low": 1300,
+        "mid": 1800,
+        "high": 2400
+      },
+      "why": "v4 fix: a budget, not a depth cut. Everything on screen is drawn; only past this, off-screen margin then buried units go first. v3 320/480/640 cut the bottom rows"
+    },
+    {
+      "key": "pile.waves.bodies_base",
+      "old": 8,
+      "new": 24,
+      "why": "more, smaller units: v3 18"
+    },
+    {
+      "key": "pile.waves.bodies_per_wave",
+      "old": 5,
+      "new": 14,
+      "why": "v3 12"
+    },
+    {
+      "key": "pile.waves.bodies_quadratic",
+      "old": 0.15,
+      "new": 1.1,
+      "why": "v3 1.0"
+    },
+    {
+      "key": "pile.waves.first_wave_delay_s",
+      "old": 15,
+      "new": 20,
+      "why": "rooftop.json rhythm.first_wave_delay_s: calm first roof visit; v4 12"
+    },
+    {
+      "key": "pile.waves.rest_s",
+      "old": 8,
+      "new": 12,
+      "why": "rooftop.json rhythm.rest_s; v4 8"
+    },
+    {
+      "key": "pile.waves.streams",
+      "old": [
+        1,
+        3
+      ],
+      "new": [
+        2,
+        4
+      ],
+      "why": "unchanged"
+    },
+    {
+      "key": "pile.waves.stream_sigma_px",
+      "old": [
+        60,
+        120
+      ],
+      "new": [
+        50,
+        110
+      ],
+      "why": "unchanged"
+    },
+    {
+      "key": "pile.waves.uniform_share",
+      "old": 0.1,
+      "new": 0.15,
+      "why": "unchanged"
+    },
+    {
+      "key": "pile.waves.spawn_gap_s",
+      "old": 0.4,
+      "new": 0.13,
+      "why": "v3 0.15"
+    },
+    {
+      "key": "pile.waves.hp_scale_from_wave",
+      "old": 10,
+      "new": 6,
+      "why": "unchanged"
+    },
+    {
+      "key": "pile.waves.hp_scale_per_wave",
+      "old": 1.03,
+      "new": 1.07,
+      "why": "v3 1.08 (big units add HP)"
+    },
+    {
+      "key": "pile.waves.mix",
+      "old": null,
+      "new": {
+        "small_share": 0.55,
+        "big_from_wave": 6,
+        "big_share_start": 0.04,
+        "big_share_per_wave": 0.01,
+        "big_share_max": 0.12
+      },
+      "why": "class mix per spawn: big share from wave 6 (4% +1%/wave, max 12%), the rest small 55% / human 45%; new"
+    },
+    {
+      "key": "pile.building",
+      "old": null,
+      "new": {
+        "columns": 8,
+        "floors": 20,
+        "rows_per_floor": 4,
+        "sill_row": 0,
+        "window_bottom_px": 12,
+        "window_h_px": 84
+      },
+      "why": "M0c: lattice allocated for 20 floors; the LIVE floor count starts at rooftop.json start_camp.floors (6) and is built up to slice.floors_max_in_slice (12)"
+    },
+    {
+      "key": "weapons.machine_gun.range_px",
+      "old": 760,
+      "new": 720,
+      "why": "unchanged"
+    },
+    {
+      "key": "weapons.grenade.splash_damage",
+      "old": 70,
+      "new": 240,
+      "why": "unchanged: 1 hit kills small+human, a Brute takes 4"
+    },
+    {
+      "key": "weapons.grenade.splash_radius_px",
+      "old": 60,
+      "new": 120,
+      "why": "v3 110 (distance now to the body edge less 30% of body)"
+    },
+    {
+      "key": "weapons.grenade.splash_depth",
+      "old": 3,
+      "new": 6,
+      "why": "rows of 27.5 px = 165 px, as v3's 3 x 55"
+    },
+    {
+      "key": "weapons.grenade.range_px",
+      "old": 520,
+      "new": 420,
+      "why": "unchanged"
+    },
+    {
+      "key": "weapons.grenade.roll_buckets_max",
+      "old": 4,
+      "new": 3,
+      "why": "unchanged"
+    },
+    {
+      "key": "weapons.molotov.burn_dps_per_layer",
+      "old": 25,
+      "new": 35,
+      "why": "per burning unit; unchanged"
+    },
+    {
+      "key": "weapons.molotov.splash_radius_px",
+      "old": 60,
+      "new": 120,
+      "why": "v3 110"
+    },
+    {
+      "key": "weapons.molotov.splash_depth",
+      "old": 3,
+      "new": 6,
+      "why": "rows of 27.5 px"
+    },
+    {
+      "key": "weapons.molotov.burn_spread_per_s",
+      "old": 0.15,
+      "new": 0.3,
+      "why": "unchanged"
+    },
+    {
+      "key": "weapons.molotov.range_px",
+      "old": 520,
+      "new": 420,
+      "why": "unchanged"
+    },
+    {
+      "key": "weapons.sniper",
+      "old": null,
+      "new": {
+        "name": "Sniper Rifle",
+        "_placeholder": true,
+        "role": "Placeholder: slow, heavy, piercing shot - answers Brutes",
+        "kind": "hitscan",
+        "cost_food": 150,
+        "unlock": "wave 4",
+        "damage": 200,
+        "rate_per_s": 0.9,
+        "clip": 5,
+        "reload_s": 2.5,
+        "range_px": 900,
+        "spread_deg_auto": 0.6,
+        "spread_deg_manual": 0.0,
+        "pierce": 3,
+        "pellets": 1,
+        "splash_damage": 0,
+        "splash_radius_px": 0,
+        "splash_depth": 0,
+        "topple": 0.15,
+        "burn_dps_per_layer": 0,
+        "burn_s": 0
+      },
+      "why": "placeholder character weapon (v4): 3 fighters could not handle Brutes; new"
+    },
+    {
+      "key": "weapons.shotgun",
+      "old": null,
+      "new": {
+        "name": "Shotgun",
+        "_placeholder": true,
+        "role": "Placeholder: short-range cone - clears the face of a pile at a window",
+        "kind": "hitscan",
+        "cost_food": 100,
+        "unlock": "wave 2",
+        "damage": 30,
+        "rate_per_s": 1.4,
+        "clip": 6,
+        "reload_s": 2.2,
+        "range_px": 260,
+        "spread_deg_auto": 14.0,
+        "spread_deg_manual": 10.0,
+        "pierce": 1,
+        "pellets": 7,
+        "splash_damage": 0,
+        "splash_radius_px": 0,
+        "splash_depth": 0,
+        "topple": 0.25,
+        "burn_dps_per_layer": 0,
+        "burn_s": 0
+      },
+      "why": "placeholder character weapon (v4): window defence when the pile is at the sill; new"
+    },
+    {
+      "key": "pile.bucket_px",
+      "old": 24,
+      "new": "(removed: derived from pile.building)",
+      "why": "heightfield-only"
+    },
+    {
+      "key": "pile.buckets",
+      "old": 30,
+      "new": "(removed: derived from pile.building)",
+      "why": "heightfield-only"
+    },
+    {
+      "key": "pile.layer_px",
+      "old": 36,
+      "new": "(removed: derived from pile.building)",
+      "why": "heightfield-only"
+    },
+    {
+      "key": "pile.window_sill_layers",
+      "old": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22
+      ],
+      "new": "(removed: derived from pile.building)",
+      "why": "heightfield-only"
+    },
+    {
+      "key": "pile.roof_layers",
+      "old": 26,
+      "new": "(removed: derived from pile.building)",
+      "why": "heightfield-only"
+    }
+  ]
+}
